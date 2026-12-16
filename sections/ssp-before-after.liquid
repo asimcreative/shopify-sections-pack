@@ -1,0 +1,364 @@
+{%- comment -%}
+  Before / after slider
+  Two images on top of each other with a draggable divider, for skin care,
+  cleaning products, repairs, editing or tailoring results.
+
+  Settings:
+  - Heading, text, color scheme, top and bottom padding
+  - Before image, after image, their labels
+  - Starting position (0-100%), image shape (aspect ratio), max width
+
+  The divider is a native <input type="range">, so it works with a mouse,
+  touch, and the keyboard (arrow keys, Page Up / Page Down, Home / End), and
+  screen readers announce "Before 50%". Use two images with the same size
+  and framing for the best result.
+  Usage: Customize > Add section > "Before / after slider".
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #shopify-section-{{ section.id }} .ssp-ba {
+    --ssp-ba-position: {{ section.settings.start_position }}%;
+    --ssp-ba-ratio: {{ section.settings.aspect_ratio }};
+    --ssp-ba-max-width: {{ section.settings.max_width }}px;
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign before_label = section.settings.before_label | default: 'Before'
+  assign after_label = section.settings.after_label | default: 'After'
+-%}
+
+<div class="ssp-ba-section color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ssp-ba__heading h2">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    {%- if section.settings.text != blank -%}
+      <div class="ssp-ba__text">{{ section.settings.text }}</div>
+    {%- endif -%}
+
+    <ssp-before-after class="ssp-ba">
+      <div class="ssp-ba__frame">
+        <div class="ssp-ba__layer ssp-ba__layer--after">
+          {%- if section.settings.after_image != blank -%}
+            {{
+              section.settings.after_image
+              | image_url: width: 1500
+              | image_tag:
+                loading: 'lazy',
+                widths: '375, 550, 750, 1100, 1500',
+                sizes: '(min-width: 990px) 900px, 100vw',
+                class: 'ssp-ba__image',
+                alt: section.settings.after_image.alt
+            }}
+          {%- else -%}
+            {{ 'lifestyle-2' | placeholder_svg_tag: 'ssp-ba__image ssp-ba__placeholder' }}
+          {%- endif -%}
+          <span class="ssp-ba__tag ssp-ba__tag--after" aria-hidden="true">{{ after_label | escape }}</span>
+        </div>
+        <div class="ssp-ba__layer ssp-ba__layer--before">
+          {%- if section.settings.before_image != blank -%}
+            {{
+              section.settings.before_image
+              | image_url: width: 1500
+              | image_tag:
+                loading: 'lazy',
+                widths: '375, 550, 750, 1100, 1500',
+                sizes: '(min-width: 990px) 900px, 100vw',
+                class: 'ssp-ba__image',
+                alt: section.settings.before_image.alt
+            }}
+          {%- else -%}
+            {{ 'lifestyle-1' | placeholder_svg_tag: 'ssp-ba__image ssp-ba__placeholder' }}
+          {%- endif -%}
+          <span class="ssp-ba__tag ssp-ba__tag--before" aria-hidden="true">{{ before_label | escape }}</span>
+        </div>
+        <span class="ssp-ba__divider" aria-hidden="true">
+          <span class="ssp-ba__handle">
+            <svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </span>
+        </span>
+        <input
+          class="ssp-ba__range"
+          type="range"
+          min="0"
+          max="100"
+          step="1"
+          value="{{ section.settings.start_position }}"
+          aria-label="{{ before_label | escape }} and {{ after_label | escape }} comparison, share of {{ before_label | escape }} image shown"
+          aria-valuetext="{{ before_label | escape }} {{ section.settings.start_position }}%"
+          data-before-label="{{ before_label | escape }}"
+        >
+      </div>
+    </ssp-before-after>
+  </div>
+</div>
+
+{% stylesheet %}
+  .ssp-ba__heading {
+    margin: 0 0 1rem;
+    text-align: center;
+  }
+  .ssp-ba__text {
+    max-width: 60rem;
+    margin: 0 auto 2.4rem;
+    text-align: center;
+  }
+  .ssp-ba__text > :first-child { margin-top: 0; }
+  .ssp-ba__text > :last-child { margin-bottom: 0; }
+  .ssp-ba {
+    display: block;
+    max-width: var(--ssp-ba-max-width, 900px);
+    margin: 0 auto;
+  }
+  .ssp-ba__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ssp-ba-ratio, 4 / 3);
+    border-radius: 1rem;
+    background: rgba(var(--color-foreground, 18 18 18), 0.06);
+    touch-action: pan-y;
+    user-select: none;
+  }
+  .ssp-ba__layer {
+    position: absolute;
+    inset: 0;
+  }
+  .ssp-ba__layer--before {
+    clip-path: inset(0 calc(100% - var(--ssp-ba-position, 50%)) 0 0);
+  }
+  html[dir='rtl'] .ssp-ba__layer--before {
+    clip-path: inset(0 0 0 calc(100% - var(--ssp-ba-position, 50%)));
+  }
+  .ssp-ba__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ssp-ba__placeholder { fill: rgba(var(--color-foreground, 18 18 18), 0.35); }
+  .ssp-ba__layer--after .ssp-ba__placeholder { background: rgba(var(--color-foreground, 18 18 18), 0.12); }
+  .ssp-ba__tag {
+    position: absolute;
+    top: 1.2rem;
+    padding: 0.4rem 1rem;
+    border-radius: 99rem;
+    background: rgba(0, 0, 0, 0.6);
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+    letter-spacing: 0.06rem;
+    text-transform: uppercase;
+  }
+  .ssp-ba__tag--before { inset-inline-start: 1.2rem; }
+  .ssp-ba__tag--after { inset-inline-end: 1.2rem; }
+  .ssp-ba__divider {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--ssp-ba-position, 50%);
+    width: 3px;
+    margin-left: -1.5px;
+    background: #fff;
+    box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
+    pointer-events: none;
+  }
+  html[dir='rtl'] .ssp-ba__divider {
+    left: auto;
+    right: var(--ssp-ba-position, 50%);
+    margin-left: 0;
+    margin-right: -1.5px;
+  }
+  .ssp-ba__handle {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    border-radius: 50%;
+    background: #fff;
+    color: #121212;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.25);
+    transform: translate(-50%, -50%);
+  }
+  .ssp-ba__range {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: ew-resize;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .ssp-ba__range::-webkit-slider-thumb {
+    width: 4.4rem;
+    height: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+  }
+  .ssp-ba__range::-moz-range-thumb {
+    width: 4.4rem;
+    height: 100%;
+    border: 0;
+  }
+  .ssp-ba__frame:has(.ssp-ba__range:focus-visible) .ssp-ba__handle {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+    box-shadow: 0 0 0 6px #121212;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('ssp-before-after')) {
+    customElements.define(
+      'ssp-before-after',
+      class SspBeforeAfter extends HTMLElement {
+        connectedCallback() {
+          if (this.range) return;
+          this.range = this.querySelector('.ssp-ba__range');
+          if (!this.range) return;
+          this.label = this.range.dataset.beforeLabel || 'Before';
+          this.range.addEventListener('input', () => this.update());
+          this.update();
+        }
+
+        update() {
+          const value = this.range.value;
+          this.style.setProperty('--ssp-ba-position', `${value}%`);
+          this.range.setAttribute('aria-valuetext', `${this.label} ${value}%`);
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Before / after slider",
+  "tag": "section",
+  "class": "ssp-section-before-after",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See the difference"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Drag the slider to compare.</p>"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Images"
+    },
+    {
+      "type": "image_picker",
+      "id": "before_image",
+      "label": "Before image"
+    },
+    {
+      "type": "text",
+      "id": "before_label",
+      "label": "Before label",
+      "default": "Before"
+    },
+    {
+      "type": "image_picker",
+      "id": "after_image",
+      "label": "After image",
+      "info": "Use the same size and framing as the before image."
+    },
+    {
+      "type": "text",
+      "id": "after_label",
+      "label": "After label",
+      "default": "After"
+    },
+    {
+      "type": "range",
+      "id": "start_position",
+      "label": "Starting position",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 50
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "4 / 3", "label": "Landscape 4:3" },
+        { "value": "16 / 9", "label": "Wide 16:9" },
+        { "value": "3 / 4", "label": "Portrait 3:4" }
+      ],
+      "default": "4 / 3"
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Maximum width",
+      "min": 400,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "default": 900
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Before / after slider"
+    }
+  ]
+}
+{% endschema %}
