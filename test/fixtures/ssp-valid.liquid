@@ -1,0 +1,51 @@
+{%- style -%}
+  .section-{{ section.id }}-padding { padding-top: {{ section.settings.padding_top }}px; }
+{%- endstyle -%}
+<div class="ssp-demo section-{{ section.id }}-padding">
+  {%- if section.settings.heading != blank -%}
+    <h2>{{ section.settings.heading | escape }}</h2>
+  {%- else -%}
+    <h2>Fallback</h2>
+  {%- endif -%}
+  {%- for block in section.blocks -%}
+    {%- case block.type -%}
+      {%- when 'item' -%}
+        <p {{ block.shopify_attributes }}>{{ block.settings.text }}</p>
+    {%- endcase -%}
+  {%- endfor -%}
+  {%- liquid
+    assign count = section.blocks.size
+    if count > 2
+      echo 'many'
+    endif
+  -%}
+  {% comment %} section.settings.not_checked_inside_comments {% endcomment %}
+</div>
+{% stylesheet %}
+  .ssp-demo { margin: 0 auto; padding: 0.5rem 1.25em; }
+  .ssp-demo h2 { font-size: 1.5rem; }
+{% endstylesheet %}
+{% javascript %}
+  if (!customElements.get('ssp-demo')) {
+    customElements.define('ssp-demo', class extends HTMLElement {});
+  }
+{% endjavascript %}
+{% schema %}
+{
+  "name": "Demo",
+  "tag": "section",
+  "settings": [
+    { "type": "header", "content": "Text" },
+    { "type": "text", "id": "heading", "label": "Heading", "default": "Hello" },
+    { "type": "select", "id": "align", "label": "Align", "options": [{ "value": "left", "label": "Left" }, { "value": "center", "label": "Center" }], "default": "center" },
+    { "type": "range", "id": "padding_top", "label": "Top padding", "min": 0, "max": 100, "step": 4, "unit": "px", "default": 36 },
+    { "type": "video_url", "id": "video", "label": "Video", "accept": ["youtube", "vimeo"] }
+  ],
+  "blocks": [
+    { "type": "item", "name": "Item", "settings": [{ "type": "richtext", "id": "text", "label": "Text", "default": "<p>Hi</p>" }] },
+    { "type": "@app" }
+  ],
+  "max_blocks": 6,
+  "presets": [{ "name": "Demo", "blocks": [{ "type": "item" }, { "type": "item" }] }]
+}
+{% endschema %}

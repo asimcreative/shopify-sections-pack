@@ -1,0 +1,4 @@
+<h2>{{ section.settings.heading }}{{ section.settings.subheading }}</h2>{% for block in section.blocks %}{{ block.settings.caption }}{% endfor %}
+{% schema %}
+{ "name": "Refs", "settings": [{ "type": "text", "id": "heading", "label": "Heading" }], "blocks": [{ "type": "row", "name": "Row", "settings": [{ "type": "text", "id": "title", "label": "Title" }] }] }
+{% endschema %}

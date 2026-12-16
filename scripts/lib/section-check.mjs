@@ -223,6 +223,13 @@ function checkSettingValue(setting, label, problems) {
     return;
   }
 
+  if (type === 'video_url') {
+    const accept = setting.accept;
+    if (!Array.isArray(accept) || accept.length === 0 || accept.some((a) => a !== 'youtube' && a !== 'vimeo')) {
+      problems.push({ rule: 'settings', message: `${label}: video_url needs "accept" with "youtube" and/or "vimeo"` });
+    }
+  }
+
   if (!has) return;
   if (type === 'checkbox' && typeof value !== 'boolean') {
     problems.push({ rule: 'default', message: `${label}: checkbox default must be true or false` });
@@ -236,12 +243,6 @@ function checkSettingValue(setting, label, problems) {
     problems.push({ rule: 'default', message: `${label}: color default must be a hex value` });
   }
 
-  if (type === 'video_url') {
-    const accept = setting.accept;
-    if (!Array.isArray(accept) || accept.length === 0 || accept.some((a) => a !== 'youtube' && a !== 'vimeo')) {
-      problems.push({ rule: 'settings', message: `${label}: video_url needs "accept" with "youtube" and/or "vimeo"` });
-    }
-  }
 }
 
 function checkBlocks(schema, problems) {
