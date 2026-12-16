@@ -1,0 +1,476 @@
+{%- comment -%}
+  Testimonials slider
+  Customer reviews in a swipeable row with previous / next buttons. Built on
+  CSS scroll snap with a few lines of JavaScript, no slider library.
+
+  Settings:
+  - Heading, color scheme, top and bottom padding
+  - Reviews visible on desktop (1-3), tablets show 2, phones show 1 with a peek
+  - Show star rating, card style (bordered or plain)
+  Blocks: Testimonial (quote, star rating 0-5, name, detail such as
+  "Lahore, verified buyer", photo)
+
+  Keyboard: the review row is focusable; Left / Right arrow keys move one
+  review, Home / End jump to the first or last. Buttons are disabled at the
+  ends, and a "2 / 6" counter is announced politely. Swiping works without
+  JavaScript. Selecting a block in the theme editor scrolls to it.
+  Usage: Customize > Add section > "Testimonials slider".
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #shopify-section-{{ section.id }} .ssp-testimonials {
+    --ssp-per-view: {{ section.settings.per_view }};
+  }
+{%- endstyle -%}
+
+<ssp-slider class="ssp-testimonials{% if section.settings.card_border %} ssp-testimonials--cards{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    <div class="ssp-testimonials__header">
+      {%- if section.settings.heading != blank -%}
+        <h2 class="ssp-testimonials__heading h2" id="SspTestimonialsHeading-{{ section.id }}">{{ section.settings.heading }}</h2>
+      {%- endif -%}
+      {%- if section.blocks.size > 1 -%}
+        <div class="ssp-testimonials__controls">
+          <button type="button" class="ssp-testimonials__button" data-ssp-prev aria-controls="SspTrack-{{ section.id }}" aria-label="Previous review">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <span class="ssp-testimonials__status" data-ssp-status aria-live="polite" aria-atomic="true"></span>
+          <button type="button" class="ssp-testimonials__button" data-ssp-next aria-controls="SspTrack-{{ section.id }}" aria-label="Next review">
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+      {%- endif -%}
+    </div>
+
+    <ul
+      class="ssp-testimonials__track"
+      id="SspTrack-{{ section.id }}"
+      data-ssp-track
+      role="list"
+      tabindex="0"
+      {% if section.settings.heading != blank %}
+        aria-labelledby="SspTestimonialsHeading-{{ section.id }}"
+      {% else %}
+        aria-label="Customer reviews"
+      {% endif %}
+    >
+      {%- for block in section.blocks -%}
+        <li class="ssp-testimonials__slide" {{ block.shopify_attributes }}>
+          <figure class="ssp-testimonials__card">
+            {%- if section.settings.show_rating and block.settings.rating > 0 -%}
+              <p class="ssp-testimonials__stars">
+                <span class="ssp-sr-only">Rated {{ block.settings.rating }} out of 5</span>
+                {%- for i in (1..5) -%}
+                  <svg class="ssp-testimonials__star{% if i > block.settings.rating %} ssp-testimonials__star--empty{% endif %}" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true" focusable="false"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg>
+                {%- endfor -%}
+              </p>
+            {%- endif -%}
+            <blockquote class="ssp-testimonials__quote">{{ block.settings.quote }}</blockquote>
+            <figcaption class="ssp-testimonials__author">
+              {%- if block.settings.photo != blank -%}
+                {{
+                  block.settings.photo
+                  | image_url: width: 112, height: 112, crop: 'center'
+                  | image_tag: loading: 'lazy', alt: '', class: 'ssp-testimonials__photo', width: 56, height: 56
+                }}
+              {%- endif -%}
+              <span>
+                <span class="ssp-testimonials__name">{{ block.settings.author | escape }}</span>
+                {%- if block.settings.detail != blank -%}
+                  <span class="ssp-testimonials__detail">{{ block.settings.detail | escape }}</span>
+                {%- endif -%}
+              </span>
+            </figcaption>
+          </figure>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</ssp-slider>
+
+{% stylesheet %}
+  .ssp-testimonials__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.2rem 2rem;
+    margin-bottom: 2.4rem;
+  }
+  .ssp-testimonials__heading { margin: 0; }
+  .ssp-testimonials__controls {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    margin-inline-start: auto;
+  }
+  .ssp-testimonials[data-static] .ssp-testimonials__controls { display: none; }
+  .ssp-testimonials__button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 4.4rem;
+    height: 4.4rem;
+    padding: 0;
+    border: 1px solid rgba(var(--color-foreground, 18 18 18), 0.3);
+    border-radius: 50%;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+  .ssp-testimonials__button:disabled { opacity: 0.35; cursor: default; }
+  html[dir='rtl'] .ssp-testimonials__button svg { transform: scaleX(-1); }
+  .ssp-testimonials__status {
+    min-width: 4.8rem;
+    font-size: 1.3rem;
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+  }
+  .ssp-testimonials__track {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 85%;
+    gap: 1.6rem;
+    margin: 0;
+    padding: 0.4rem 0.2rem 1.2rem;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    list-style: none;
+  }
+  .ssp-testimonials__track::-webkit-scrollbar { display: none; }
+  .ssp-testimonials__track:focus-visible {
+    outline: 2px solid rgb(var(--color-foreground, 18 18 18));
+    outline-offset: 4px;
+  }
+  @media screen and (min-width: 750px) {
+    .ssp-testimonials__track {
+      grid-auto-columns: calc((100% - 1.6rem) / 2);
+    }
+  }
+  @media screen and (min-width: 990px) {
+    .ssp-testimonials__track {
+      gap: 2rem;
+      grid-auto-columns: calc((100% - (var(--ssp-per-view, 3) - 1) * 2rem) / var(--ssp-per-view, 3));
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ssp-testimonials__track { scroll-behavior: smooth; }
+  }
+  .ssp-testimonials__slide {
+    display: flex;
+    scroll-snap-align: start;
+  }
+  .ssp-testimonials__card {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    width: 100%;
+    margin: 0;
+    padding: 2.4rem 0;
+  }
+  .ssp-testimonials--cards .ssp-testimonials__card {
+    padding: 2.4rem;
+    border: 1px solid rgba(var(--color-foreground, 18 18 18), 0.12);
+    border-radius: 1.2rem;
+    background: rgba(var(--color-foreground, 18 18 18), 0.03);
+  }
+  .ssp-testimonials__stars {
+    display: flex;
+    gap: 0.2rem;
+    margin: 0;
+    color: #e8a317;
+  }
+  .ssp-testimonials__star--empty { opacity: 0.25; }
+  .ssp-testimonials__quote {
+    flex: 1 1 auto;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    font-size: 1.6rem;
+    line-height: 1.6;
+  }
+  .ssp-testimonials__quote > :first-child { margin-top: 0; }
+  .ssp-testimonials__quote > :last-child { margin-bottom: 0; }
+  .ssp-testimonials__author {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+  }
+  .ssp-testimonials__photo {
+    width: 5.6rem;
+    height: 5.6rem;
+    border-radius: 50%;
+    object-fit: cover;
+  }
+  .ssp-testimonials__name {
+    display: block;
+    font-weight: 700;
+  }
+  .ssp-testimonials__detail {
+    display: block;
+    font-size: 1.3rem;
+    opacity: 0.75;
+  }
+  .ssp-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('ssp-slider')) {
+    customElements.define(
+      'ssp-slider',
+      class SspSlider extends HTMLElement {
+        connectedCallback() {
+          if (this.track) return;
+          this.track = this.querySelector('[data-ssp-track]');
+          if (!this.track) return;
+          this.slides = Array.from(this.track.children);
+          this.prevButton = this.querySelector('[data-ssp-prev]');
+          this.nextButton = this.querySelector('[data-ssp-next]');
+          this.status = this.querySelector('[data-ssp-status]');
+          this.update = this.update.bind(this);
+          this.onScroll = () => {
+            window.cancelAnimationFrame(this.frame);
+            this.frame = window.requestAnimationFrame(this.update);
+          };
+
+          if (this.prevButton) this.prevButton.addEventListener('click', () => this.go(-1));
+          if (this.nextButton) this.nextButton.addEventListener('click', () => this.go(1));
+          this.track.addEventListener('scroll', this.onScroll, { passive: true });
+          this.track.addEventListener('keydown', (event) => this.onKeydown(event));
+          this.addEventListener('shopify:block:select', (event) => {
+            const index = this.slides.indexOf(event.target);
+            if (index > -1) this.scrollToSlide(index, false);
+          });
+          window.addEventListener('resize', this.onScroll);
+          this.update();
+        }
+
+        disconnectedCallback() {
+          window.removeEventListener('resize', this.onScroll);
+        }
+
+        get isRtl() {
+          return getComputedStyle(this.track).direction === 'rtl';
+        }
+
+        get step() {
+          if (this.slides.length < 2) return this.track.clientWidth || 1;
+          return Math.abs(this.slides[1].offsetLeft - this.slides[0].offsetLeft) || 1;
+        }
+
+        get perView() {
+          return Math.max(1, Math.round((this.track.clientWidth + 1) / this.step));
+        }
+
+        get maxIndex() {
+          return Math.max(0, this.slides.length - this.perView);
+        }
+
+        get index() {
+          return Math.min(this.maxIndex, Math.round(Math.abs(this.track.scrollLeft) / this.step));
+        }
+
+        go(delta) {
+          this.scrollToSlide(this.index + delta);
+        }
+
+        scrollToSlide(index, focusTrack) {
+          const target = Math.max(0, Math.min(this.maxIndex, index));
+          const offset = this.slides[target].offsetLeft - this.slides[0].offsetLeft;
+          const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          this.track.scrollTo({ left: offset, behavior: reduce ? 'auto' : 'smooth' });
+          if (focusTrack) this.track.focus();
+        }
+
+        onKeydown(event) {
+          const forward = this.isRtl ? 'ArrowLeft' : 'ArrowRight';
+          const back = this.isRtl ? 'ArrowRight' : 'ArrowLeft';
+          let target = null;
+          if (event.key === forward) target = this.index + 1;
+          if (event.key === back) target = this.index - 1;
+          if (event.key === 'Home') target = 0;
+          if (event.key === 'End') target = this.maxIndex;
+          if (target === null) return;
+          event.preventDefault();
+          this.scrollToSlide(target);
+        }
+
+        update() {
+          const index = this.index;
+          const max = this.maxIndex;
+          this.toggleAttribute('data-static', max === 0);
+          if (this.prevButton) this.prevButton.disabled = index <= 0;
+          if (this.nextButton) this.nextButton.disabled = index >= max;
+          if (this.status) {
+            const text = `${index + 1} / ${max + 1}`;
+            if (this.status.textContent !== text) this.status.textContent = text;
+          }
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Testimonials slider",
+  "tag": "section",
+  "class": "ssp-section-testimonials",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "What our customers say"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "per_view",
+      "label": "Reviews visible on desktop",
+      "min": 1,
+      "max": 3,
+      "step": 1,
+      "default": 3
+    },
+    {
+      "type": "checkbox",
+      "id": "show_rating",
+      "label": "Show star rating",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "card_border",
+      "label": "Show cards",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "testimonial",
+      "name": "Testimonial",
+      "settings": [
+        {
+          "type": "richtext",
+          "id": "quote",
+          "label": "Quote",
+          "default": "<p>Ordered on Monday, received in Multan on Wednesday. Paid cash at the door and the quality is exactly like the pictures.</p>"
+        },
+        {
+          "type": "range",
+          "id": "rating",
+          "label": "Star rating",
+          "min": 0,
+          "max": 5,
+          "step": 1,
+          "default": 5,
+          "info": "0 hides the stars."
+        },
+        {
+          "type": "text",
+          "id": "author",
+          "label": "Name",
+          "default": "Ayesha K."
+        },
+        {
+          "type": "text",
+          "id": "detail",
+          "label": "Detail",
+          "default": "Multan, verified buyer"
+        },
+        {
+          "type": "image_picker",
+          "id": "photo",
+          "label": "Photo"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Testimonials slider",
+      "blocks": [
+        { "type": "testimonial" },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>The rider called before coming and I could check the parcel before paying. Will order again.</p>",
+            "author": "Bilal A.",
+            "detail": "Karachi, verified buyer"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Size was a little big, exchange was done in four days without any hassle.</p>",
+            "rating": 4,
+            "author": "Sana R.",
+            "detail": "Islamabad, verified buyer"
+          }
+        },
+        {
+          "type": "testimonial",
+          "settings": {
+            "quote": "<p>Good packing, fast delivery and a polite team on WhatsApp.</p>",
+            "author": "Hamza T.",
+            "detail": "Lahore, verified buyer"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
