@@ -1,0 +1,34 @@
+{
+  "name": "shopify-sections-pack",
+  "version": "1.0.0",
+  "description": "12 free drop-in Shopify Online Store 2.0 sections for Dawn-based themes: announcement marquee, countdown sale banner, testimonials slider, before/after slider, FAQ with FAQPage schema, COD info bar, collection tabs, newsletter with discount and more.",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "check": "node scripts/check.mjs"
+  },
+  "keywords": [
+    "shopify",
+    "shopify-sections",
+    "shopify-theme",
+    "liquid",
+    "online-store-2.0",
+    "dawn",
+    "ecommerce",
+    "cash-on-delivery"
+  ],
+  "author": "Muhammad Asim Saleem (https://www.asimsaleem.dev)",
+  "license": "MIT",
+  "homepage": "https://asimcreative.github.io/shopify-sections-pack/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asimcreative/shopify-sections-pack.git"
+  },
+  "bugs": {
+    "url": "https://github.com/asimcreative/shopify-sections-pack/issues"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
