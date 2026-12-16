@@ -1,0 +1,297 @@
+{%- comment -%}
+  Trust badges
+  A row of short promises with icons: cash on delivery, fast delivery, easy
+  returns, secure checkout, original products, support.
+
+  Settings:
+  - Heading, color scheme, top and bottom padding
+  - Badges per row on desktop (always 2 per row on mobile)
+  - Layout: icon above or beside the text, icon size, show card border
+  Blocks: Badge (built-in icon or your own image, title, text, optional link)
+
+  Built-in icons are inline SVG that follow the text color, so they match
+  every color scheme. Icons are decorative (aria-hidden); the title carries
+  the meaning.
+  Usage: Customize > Add section > "Trust badges" (home page, product page
+  through an "Apps" or section group, or the footer group).
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #shopify-section-{{ section.id }} .ssp-trust {
+    --ssp-trust-columns: {{ section.settings.columns_desktop }};
+    --ssp-trust-icon: {{ section.settings.icon_size }}px;
+  }
+{%- endstyle -%}
+
+<div class="ssp-trust ssp-trust--{{ section.settings.layout }}{% if section.settings.show_border %} ssp-trust--cards{% endif %} color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ssp-trust__heading h3">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+    <ul class="ssp-trust__list" role="list">
+      {%- for block in section.blocks -%}
+        <li class="ssp-trust__item" {{ block.shopify_attributes }}>
+          <span class="ssp-trust__icon" aria-hidden="true">
+            {%- if block.settings.custom_icon != blank -%}
+              {{
+                block.settings.custom_icon
+                | image_url: width: 128
+                | image_tag: loading: 'lazy', alt: '', class: 'ssp-trust__image'
+              }}
+            {%- else -%}
+              {%- case block.settings.icon -%}
+                {%- when 'cod' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg>
+                {%- when 'delivery' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg>
+                {%- when 'returns' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg>
+                {%- when 'secure' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3M12 14.5v2.5"/></svg>
+                {%- when 'original' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2.5l2.5 2 3.2-.3.9 3.1 2.7 1.8-1.2 3 1.2 3-2.7 1.8-.9 3.1-3.2-.3-2.5 2-2.5-2-3.2.3-.9-3.1-2.7-1.8 1.2-3-1.2-3 2.7-1.8.9-3.1 3.2.3z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg>
+                {%- when 'support' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 13v-1a8 8 0 0 1 16 0v1"/><rect x="2.5" y="13" width="4" height="6" rx="1.5"/><rect x="17.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19c0 1.5-2 2.5-5 2.5"/></svg>
+                {%- when 'warranty' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2.5l8 3v6c0 5-3.4 8.6-8 10-4.6-1.4-8-5-8-10v-6z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg>
+                {%- when 'gift' -%}
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M5 12v8.5h14V12M12 8v12.5M12 8c-1.5-3.5-5.5-4-5.5-1.5S10 8 12 8zM12 8c1.5-3.5 5.5-4 5.5-1.5S14 8 12 8z"/></svg>
+              {%- endcase -%}
+            {%- endif -%}
+          </span>
+          <span class="ssp-trust__body">
+            {%- if block.settings.title != blank -%}
+              {%- if block.settings.link != blank -%}
+                <a class="ssp-trust__title ssp-trust__link" href="{{ block.settings.link }}">{{ block.settings.title | escape }}</a>
+              {%- else -%}
+                <span class="ssp-trust__title">{{ block.settings.title | escape }}</span>
+              {%- endif -%}
+            {%- endif -%}
+            {%- if block.settings.text != blank -%}
+              <span class="ssp-trust__text">{{ block.settings.text | escape }}</span>
+            {%- endif -%}
+          </span>
+        </li>
+      {%- endfor -%}
+    </ul>
+  </div>
+</div>
+
+{% stylesheet %}
+  .ssp-trust__heading {
+    margin: 0 0 2.4rem;
+    text-align: center;
+  }
+  .ssp-trust__list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media screen and (min-width: 750px) {
+    .ssp-trust__list {
+      grid-template-columns: repeat(var(--ssp-trust-columns, 4), minmax(0, 1fr));
+      gap: 2rem;
+    }
+  }
+  .ssp-trust__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+    text-align: center;
+  }
+  .ssp-trust--side .ssp-trust__item {
+    flex-direction: row;
+    align-items: flex-start;
+    text-align: start;
+  }
+  .ssp-trust--cards .ssp-trust__item {
+    padding: 1.6rem;
+    border: 1px solid rgba(var(--color-foreground, 18 18 18), 0.12);
+    border-radius: 1rem;
+  }
+  .ssp-trust__icon {
+    display: inline-flex;
+    flex: 0 0 auto;
+    width: var(--ssp-trust-icon, 40px);
+    height: var(--ssp-trust-icon, 40px);
+  }
+  .ssp-trust__icon svg,
+  .ssp-trust__image {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+  .ssp-trust__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    min-width: 0;
+  }
+  .ssp-trust__title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    line-height: 1.3;
+    color: inherit;
+  }
+  .ssp-trust__link { text-decoration: underline; text-underline-offset: 0.3rem; }
+  .ssp-trust__link:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+  .ssp-trust__text {
+    font-size: 1.3rem;
+    line-height: 1.5;
+    opacity: 0.8;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Trust badges",
+  "tag": "section",
+  "class": "ssp-section-trust",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Badges per row on desktop",
+      "min": 2,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Icon position",
+      "options": [
+        { "value": "top", "label": "Above the text" },
+        { "value": "side", "label": "Beside the text" }
+      ],
+      "default": "top"
+    },
+    {
+      "type": "range",
+      "id": "icon_size",
+      "label": "Icon size",
+      "min": 24,
+      "max": 64,
+      "step": 4,
+      "unit": "px",
+      "default": 40
+    },
+    {
+      "type": "checkbox",
+      "id": "show_border",
+      "label": "Show card border",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 28
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "cod", "label": "Cash on delivery" },
+            { "value": "delivery", "label": "Delivery truck" },
+            { "value": "returns", "label": "Returns" },
+            { "value": "secure", "label": "Secure checkout" },
+            { "value": "original", "label": "Original product" },
+            { "value": "support", "label": "Support" },
+            { "value": "warranty", "label": "Warranty" },
+            { "value": "gift", "label": "Gift" },
+            { "value": "none", "label": "None" }
+          ],
+          "default": "cod"
+        },
+        {
+          "type": "image_picker",
+          "id": "custom_icon",
+          "label": "Custom icon",
+          "info": "Replaces the built-in icon. Square image, at least 128 x 128 px."
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "Cash on delivery"
+        },
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Pay when your order arrives"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Trust badges",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "cod", "title": "Cash on delivery", "text": "Pay when your order arrives" } },
+        { "type": "badge", "settings": { "icon": "delivery", "title": "Nationwide delivery", "text": "2-5 working days across Pakistan" } },
+        { "type": "badge", "settings": { "icon": "returns", "title": "7-day exchange", "text": "Wrong size? We will swap it" } },
+        { "type": "badge", "settings": { "icon": "original", "title": "100% original", "text": "Sourced from the brands" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
