@@ -1,0 +1,374 @@
+{%- comment -%}
+  Video with poster
+  Shows a poster image with a play button and loads the video only when the
+  visitor clicks it. Nothing from YouTube or Vimeo is requested before the
+  click, which keeps the page fast.
+
+  Settings:
+  - Heading, text, color scheme, top and bottom padding, full width
+  - Source: a video uploaded to Shopify, or a YouTube / Vimeo link
+  - Poster image (defaults to the Shopify video's preview image)
+  - Video description (used for the play button and the player title)
+  - Shape: 16:9, 4:3, square, vertical 9:16, or the video's own shape
+  - Loop (Shopify videos)
+
+  YouTube uses the youtube-nocookie.com player. The play button is a real
+  <button>; after the click, focus moves to the player.
+  Usage: Customize > Add section > "Video with poster".
+{%- endcomment -%}
+
+{%- liquid
+  assign source = section.settings.source
+  assign has_video = false
+  if source == 'shopify' and section.settings.video != blank
+    assign has_video = true
+  elsif source == 'external' and section.settings.video_url != blank
+    assign has_video = true
+  endif
+
+  assign poster = section.settings.poster
+  if poster == blank and source == 'shopify' and section.settings.video != blank
+    assign poster = section.settings.video.preview_image
+  endif
+
+  assign ratio = section.settings.aspect_ratio
+  if ratio == 'auto'
+    if source == 'shopify' and section.settings.video != blank
+      assign ratio = section.settings.video.aspect_ratio
+    else
+      assign ratio = '16 / 9'
+    endif
+  endif
+
+  assign description = section.settings.description | default: section.settings.heading | default: 'Video' | strip_html | escape
+-%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #shopify-section-{{ section.id }} .ssp-video {
+    --ssp-video-ratio: {{ ratio }};
+  }
+{%- endstyle -%}
+
+<div class="ssp-video-section color-{{ section.settings.color_scheme }} gradient">
+  <div class="{% unless section.settings.full_width %}page-width {% endunless %}section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank or section.settings.text != blank -%}
+      <div class="ssp-video__copy{% if section.settings.full_width %} page-width{% endif %}">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ssp-video__heading h2">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="ssp-video__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+    {%- endif -%}
+
+    <ssp-video class="ssp-video{% if section.settings.aspect_ratio == '9 / 16' %} ssp-video--vertical{% endif %}{% if section.settings.full_width %} ssp-video--full{% endif %}">
+      <div class="ssp-video__frame">
+        <button type="button" class="ssp-video__poster" {% unless has_video %}disabled{% endunless %} aria-label="Play video: {{ description }}">
+          {%- if poster != blank -%}
+            {{
+              poster
+              | image_url: width: 1920
+              | image_tag:
+                loading: 'lazy',
+                widths: '375, 550, 750, 1100, 1500, 1920',
+                sizes: '(min-width: 1200px) 1200px, 100vw',
+                alt: '',
+                class: 'ssp-video__image'
+            }}
+          {%- else -%}
+            {{ 'hero-apparel-1' | placeholder_svg_tag: 'ssp-video__image ssp-video__placeholder' }}
+          {%- endif -%}
+          <span class="ssp-video__play" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg>
+          </span>
+        </button>
+
+        {%- if has_video -%}
+          <template>
+            {%- if source == 'shopify' and section.settings.loop -%}
+              {{
+                section.settings.video
+                | video_tag: autoplay: true, controls: true, loop: true, class: 'ssp-video__media', image_size: '1920x'
+              }}
+            {%- elsif source == 'shopify' -%}
+              {{
+                section.settings.video
+                | video_tag: autoplay: true, controls: true, class: 'ssp-video__media', image_size: '1920x'
+              }}
+            {%- elsif section.settings.video_url.type == 'youtube' -%}
+              <iframe
+                class="ssp-video__media"
+                src="https://www.youtube-nocookie.com/embed/{{ section.settings.video_url.id }}?autoplay=1&rel=0&playsinline=1"
+                title="{{ description }}"
+                allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                allowfullscreen
+              ></iframe>
+            {%- else -%}
+              <iframe
+                class="ssp-video__media"
+                src="https://player.vimeo.com/video/{{ section.settings.video_url.id }}?autoplay=1&dnt=1"
+                title="{{ description }}"
+                allow="autoplay; picture-in-picture; fullscreen"
+                allowfullscreen
+              ></iframe>
+            {%- endif -%}
+          </template>
+        {%- elsif request.design_mode -%}
+          <p class="ssp-video__notice">Choose a video in the section settings.</p>
+        {%- endif -%}
+      </div>
+    </ssp-video>
+  </div>
+</div>
+
+{% stylesheet %}
+  .ssp-video__copy {
+    max-width: 72rem;
+    margin: 0 auto 2.4rem;
+    text-align: center;
+  }
+  .ssp-video__heading { margin: 0; }
+  .ssp-video__text { margin-top: 1rem; }
+  .ssp-video__text > :first-child { margin-top: 0; }
+  .ssp-video__text > :last-child { margin-bottom: 0; }
+  .ssp-video { display: block; }
+  .ssp-video--vertical {
+    max-width: 42rem;
+    margin: 0 auto;
+  }
+  .ssp-video__frame {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: var(--ssp-video-ratio, 16 / 9);
+    border-radius: 1.2rem;
+    background: #000;
+  }
+  .ssp-video--full .ssp-video__frame { border-radius: 0; }
+  .ssp-video__poster {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: rgba(var(--color-foreground, 18 18 18), 0.08);
+    cursor: pointer;
+  }
+  .ssp-video__poster:disabled { cursor: default; }
+  .ssp-video__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ssp-video__placeholder { fill: rgba(var(--color-foreground, 18 18 18), 0.4); }
+  .ssp-video__play {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 7.2rem;
+    height: 7.2rem;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.92);
+    color: #121212;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+    transform: translate(-50%, -50%);
+  }
+  .ssp-video__poster:focus-visible .ssp-video__play,
+  .ssp-video__poster:hover .ssp-video__play {
+    outline: 3px solid #fff;
+    outline-offset: 3px;
+  }
+  .ssp-video__poster:focus-visible { outline: none; }
+  .ssp-video__media {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: #000;
+  }
+  .ssp-video__notice {
+    position: absolute;
+    bottom: 1.2rem;
+    left: 50%;
+    margin: 0;
+    padding: 0.6rem 1.2rem;
+    border-radius: 0.6rem;
+    background: #fff;
+    color: #121212;
+    font-size: 1.3rem;
+    transform: translateX(-50%);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ssp-video__play { transition: transform 0.2s ease; }
+    .ssp-video__poster:hover .ssp-video__play { transform: translate(-50%, -50%) scale(1.06); }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('ssp-video')) {
+    customElements.define(
+      'ssp-video',
+      class SspVideo extends HTMLElement {
+        connectedCallback() {
+          if (this.poster) return;
+          this.poster = this.querySelector('.ssp-video__poster');
+          this.template = this.querySelector('template');
+          if (!this.poster || !this.template) return;
+          this.poster.addEventListener('click', () => this.play(), { once: true });
+        }
+
+        play() {
+          const frame = this.querySelector('.ssp-video__frame');
+          frame.appendChild(this.template.content.cloneNode(true));
+          const media = frame.querySelector('.ssp-video__media');
+          this.poster.remove();
+          if (!media) return;
+          if (media.tagName === 'VIDEO') {
+            media.setAttribute('playsinline', '');
+            const started = media.play();
+            if (started && started.catch) started.catch(() => {});
+          } else {
+            media.setAttribute('tabindex', '-1');
+          }
+          media.focus();
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Video with poster",
+  "tag": "section",
+  "class": "ssp-section-video",
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "See it in action"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "header",
+      "content": "Video"
+    },
+    {
+      "type": "select",
+      "id": "source",
+      "label": "Source",
+      "options": [
+        { "value": "shopify", "label": "Uploaded to Shopify" },
+        { "value": "external", "label": "YouTube or Vimeo" }
+      ],
+      "default": "external"
+    },
+    {
+      "type": "video",
+      "id": "video",
+      "label": "Shopify video"
+    },
+    {
+      "type": "video_url",
+      "id": "video_url",
+      "label": "YouTube or Vimeo link",
+      "accept": ["youtube", "vimeo"],
+      "placeholder": "https://www.youtube.com/watch?v=..."
+    },
+    {
+      "type": "image_picker",
+      "id": "poster",
+      "label": "Poster image",
+      "info": "Shown until the video plays. Shopify videos use their preview image when this is empty."
+    },
+    {
+      "type": "text",
+      "id": "description",
+      "label": "Video description",
+      "info": "Short description for screen readers, for example \"How to tie a dupatta in 3 styles\"."
+    },
+    {
+      "type": "select",
+      "id": "aspect_ratio",
+      "label": "Shape",
+      "options": [
+        { "value": "16 / 9", "label": "Wide 16:9" },
+        { "value": "4 / 3", "label": "Classic 4:3" },
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "9 / 16", "label": "Vertical 9:16" },
+        { "value": "auto", "label": "Video's own shape (Shopify videos)" }
+      ],
+      "default": "16 / 9"
+    },
+    {
+      "type": "checkbox",
+      "id": "loop",
+      "label": "Loop Shopify video",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "full_width",
+      "label": "Full width",
+      "default": false
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Video with poster"
+    }
+  ]
+}
+{% endschema %}
