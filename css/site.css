@@ -1,0 +1,330 @@
+/* Preview page styles. Section styles live in css/sections.css (copied from the sections). */
+
+html {
+  font-size: 62.5%;
+  -webkit-text-size-adjust: 100%;
+  color-scheme: light;
+  --pv-bg: #f6f7f7;
+  --pv-surface: #ffffff;
+  --pv-fg: #121212;
+  --pv-muted: #50575a;
+  --pv-border: #dfe3e4;
+  --pv-accent: #0f766e;
+  --pv-accent-fg: #ffffff;
+  --pv-code-bg: #eef2f2;
+}
+html[data-theme='dark'] {
+  color-scheme: dark;
+  --pv-bg: #0d1112;
+  --pv-surface: #151b1c;
+  --pv-fg: #eef2f2;
+  --pv-muted: #a8b3b5;
+  --pv-border: #2a3335;
+  --pv-accent: #2dd4bf;
+  --pv-accent-fg: #062521;
+  --pv-code-bg: #1d2628;
+}
+
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pv-bg);
+  color: var(--pv-fg);
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  font-size: 1.6rem;
+  line-height: 1.6;
+}
+
+img,
+svg { max-width: 100%; }
+
+a { color: var(--pv-accent); }
+a:focus-visible,
+button:focus-visible { outline: 2px solid var(--pv-accent); outline-offset: 2px; }
+
+code {
+  padding: 0.1rem 0.5rem;
+  border-radius: 0.4rem;
+  background: var(--pv-code-bg);
+  font-family: ui-monospace, SFMono-Regular, Consolas, 'Liberation Mono', monospace;
+  font-size: 0.875em;
+  overflow-wrap: anywhere;
+}
+
+.pv-skip {
+  position: absolute;
+  top: -10rem;
+  left: 1rem;
+  z-index: 10;
+  padding: 1rem 1.6rem;
+  border-radius: 0.6rem;
+  background: var(--pv-accent);
+  color: var(--pv-accent-fg);
+}
+.pv-skip:focus { top: 1rem; }
+
+.pv-wrap {
+  width: 100%;
+  max-width: 118rem;
+  margin: 0 auto;
+  padding: 0 1.6rem;
+}
+
+/* Header */
+.pv-header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid var(--pv-border);
+  background: color-mix(in srgb, var(--pv-bg) 88%, transparent);
+  backdrop-filter: blur(8px);
+}
+.pv-header__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.2rem;
+  min-height: 6rem;
+}
+.pv-brand {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  color: inherit;
+  font-weight: 700;
+  text-decoration: none;
+}
+.pv-brand img { width: 2.8rem; height: 2.8rem; }
+.pv-header__actions { display: flex; align-items: center; gap: 0.8rem; }
+.pv-icon-button,
+.pv-link-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-width: 4.4rem;
+  min-height: 4.4rem;
+  padding: 0 1.2rem;
+  border: 1px solid var(--pv-border);
+  border-radius: 0.8rem;
+  background: var(--pv-surface);
+  color: var(--pv-fg);
+  font: inherit;
+  font-size: 1.4rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pv-icon-button svg,
+.pv-link-button svg { flex: 0 0 auto; width: 1.8rem; height: 1.8rem; }
+.pv-theme-dark { display: none; }
+html[data-theme='dark'] .pv-theme-dark { display: block; }
+html[data-theme='dark'] .pv-theme-light { display: none; }
+
+/* Hero */
+.pv-hero { padding-top: 4.8rem; padding-bottom: 2.4rem; }
+.pv-hero h1 {
+  margin: 0 0 1.2rem;
+  font-size: clamp(3rem, 6vw, 4.8rem);
+  line-height: 1.1;
+  letter-spacing: -0.03rem;
+}
+.pv-hero p {
+  max-width: 72rem;
+  margin: 0 0 1.6rem;
+  color: var(--pv-muted);
+  font-size: 1.8rem;
+}
+.pv-hero__cta { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 2rem; }
+.pv-cta {
+  display: inline-flex;
+  align-items: center;
+  min-height: 4.6rem;
+  padding: 0 2rem;
+  border-radius: 0.8rem;
+  background: var(--pv-accent);
+  color: var(--pv-accent-fg);
+  font-weight: 600;
+  text-decoration: none;
+}
+.pv-cta--ghost {
+  border: 1px solid var(--pv-border);
+  background: var(--pv-surface);
+  color: var(--pv-fg);
+}
+.pv-facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.pv-facts li {
+  padding: 0.4rem 1.2rem;
+  border: 1px solid var(--pv-border);
+  border-radius: 99rem;
+  background: var(--pv-surface);
+  font-size: 1.3rem;
+}
+
+/* Table of contents */
+.pv-toc {
+  margin: 2.4rem 0 1.6rem;
+}
+.pv-toc h2 { margin: 0 0 1rem; font-size: 1.6rem; }
+.pv-toc ol {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(22rem, 1fr));
+  gap: 0.6rem 1.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: pv;
+}
+.pv-toc li { counter-increment: pv; }
+.pv-toc a {
+  display: flex;
+  gap: 0.8rem;
+  padding: 0.6rem 0;
+  color: var(--pv-fg);
+  text-decoration: none;
+}
+.pv-toc a::before {
+  content: counter(pv, decimal-leading-zero);
+  color: var(--pv-muted);
+  font-variant-numeric: tabular-nums;
+}
+.pv-toc a:hover { color: var(--pv-accent); }
+
+/* Demo cards */
+.pv-demo {
+  margin: 3.2rem 0;
+  scroll-margin-top: 8rem;
+}
+.pv-demo__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem 1.6rem;
+  margin-bottom: 1rem;
+}
+.pv-demo__head h2 { margin: 0; font-size: 2.2rem; line-height: 1.3; }
+.pv-demo__desc {
+  margin: 0 0 1.2rem;
+  max-width: 80rem;
+  color: var(--pv-muted);
+}
+.pv-frame {
+  overflow: hidden;
+  border: 1px solid var(--pv-border);
+  border-radius: 1.2rem;
+  background: var(--pv-surface);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 8px 24px rgba(0, 0, 0, 0.04);
+}
+.pv-frame__bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.8rem 1.2rem;
+  border-bottom: 1px solid var(--pv-border);
+  color: var(--pv-muted);
+  font-size: 1.2rem;
+}
+.pv-frame__bar span {
+  width: 1rem;
+  height: 1rem;
+  border-radius: 50%;
+  background: var(--pv-border);
+}
+.pv-frame__bar em { margin-inline-start: 0.6rem; font-style: normal; }
+.pv-note {
+  margin: 0.8rem 0 0;
+  color: var(--pv-muted);
+  font-size: 1.3rem;
+}
+
+/* Minimal stand-ins for Dawn's theme classes, used by the mockups. */
+.pv-store {
+  --font-body: system-ui, sans-serif;
+  font-size: 1.5rem;
+  line-height: 1.6;
+}
+.pv-store .color-scheme-1 { --color-background: 255, 255, 255; --color-foreground: 18, 18, 18; }
+.pv-store .color-scheme-2 { --color-background: 243, 243, 243; --color-foreground: 18, 18, 18; }
+.pv-store .color-scheme-3 { --color-background: 240, 253, 250; --color-foreground: 19, 78, 74; }
+.pv-store .color-scheme-4 { --color-background: 18, 18, 18; --color-foreground: 255, 255, 255; }
+.pv-store .color-scheme-5 { --color-background: 15, 118, 110; --color-foreground: 255, 255, 255; }
+html[data-theme='dark'] .pv-store .color-scheme-1 { --color-background: 21, 27, 28; --color-foreground: 238, 242, 242; }
+html[data-theme='dark'] .pv-store .color-scheme-2 { --color-background: 29, 38, 40; --color-foreground: 238, 242, 242; }
+html[data-theme='dark'] .pv-store .color-scheme-3 { --color-background: 6, 46, 42; --color-foreground: 204, 251, 241; }
+.pv-store .gradient {
+  background: rgb(var(--color-background));
+  color: rgb(var(--color-foreground));
+}
+.pv-store .page-width {
+  max-width: 120rem;
+  margin: 0 auto;
+  padding: 0 1.6rem;
+}
+@media screen and (min-width: 750px) {
+  .pv-store .page-width { padding: 0 3.2rem; }
+}
+.pv-store .page-width--narrow { max-width: 80rem; }
+.pv-store .pv-pad { padding-top: 3.6rem; padding-bottom: 3.6rem; }
+.pv-store .pv-pad-sm { padding-top: 1.6rem; padding-bottom: 1.6rem; }
+.pv-store .h2 { font-size: 2.4rem; line-height: 1.25; }
+.pv-store .h3 { font-size: 2rem; line-height: 1.3; }
+@media screen and (min-width: 750px) {
+  .pv-store .h2 { font-size: 3rem; }
+}
+.pv-store .button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 4.6rem;
+  padding: 0 2.8rem;
+  border: 1px solid rgb(var(--color-foreground));
+  border-radius: 0.6rem;
+  font: inherit;
+  font-size: 1.5rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+.pv-store .button--primary {
+  background: rgb(var(--color-foreground));
+  color: rgb(var(--color-background));
+}
+.pv-store .button--secondary {
+  background: transparent;
+  color: rgb(var(--color-foreground));
+}
+.pv-store .button:focus-visible { outline: 2px solid rgb(var(--color-foreground)); outline-offset: 3px; }
+.pv-store a:not(.button) { color: inherit; }
+.pv-store .ssp-video__media.pv-player {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  color: #fff;
+  font-size: 1.6rem;
+  text-align: center;
+}
+
+/* Footer */
+.pv-footer {
+  margin-top: 6rem;
+  padding: 3.2rem 0;
+  border-top: 1px solid var(--pv-border);
+  color: var(--pv-muted);
+  font-size: 1.4rem;
+}
+.pv-footer p { margin: 0.4rem 0; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+}

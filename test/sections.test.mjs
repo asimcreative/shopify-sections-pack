@@ -31,3 +31,11 @@ test('the pack ships 12 sections with unique custom element names', async () => 
   }
   assert.equal(new Set(names).size, names.length, `duplicate custom elements: ${names.join(', ')}`);
 });
+
+test('preview css/sections.css and js/sections.js match the sections', async () => {
+  const { buildPreviewAssets, OUTPUTS } = await import('../scripts/build-preview.mjs');
+  const built = await buildPreviewAssets();
+  for (const [tag, path] of Object.entries(OUTPUTS)) {
+    assert.equal(await readFile(path, 'utf8'), built[tag], `${basename(path)} is stale, run npm run build`);
+  }
+});

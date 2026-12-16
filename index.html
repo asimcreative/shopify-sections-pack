@@ -1,0 +1,500 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shopify Sections Pack: 12 free Online Store 2.0 sections for Dawn themes</title>
+  <meta name="description" content="12 free drop-in Shopify sections for Dawn and Online Store 2.0 themes: announcement marquee, countdown sale banner, testimonials slider, before/after slider, FAQ with FAQPage schema, COD info bar, collection tabs, newsletter with discount and more. Live preview.">
+  <meta name="author" content="Muhammad Asim Saleem">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#f6f7f7" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0d1112" media="(prefers-color-scheme: dark)">
+  <link rel="canonical" href="https://asimcreative.github.io/shopify-sections-pack/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Shopify Sections Pack">
+  <meta property="og:title" content="Shopify Sections Pack: 12 free sections for Dawn themes">
+  <meta property="og:description" content="Drop-in Online Store 2.0 sections with scoped CSS and tiny vanilla JS: marquee, countdown, testimonials, before/after, FAQ schema, COD info bar, collection tabs, newsletter with discount.">
+  <meta property="og:url" content="https://asimcreative.github.io/shopify-sections-pack/">
+  <meta property="og:locale" content="en_US">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Shopify Sections Pack">
+  <meta name="twitter:description" content="12 free drop-in Shopify sections for Dawn and other Online Store 2.0 themes, with a live preview.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/site.css">
+  <link rel="stylesheet" href="css/sections.css">
+  <script>
+    (function () {
+      var theme = null;
+      try { theme = localStorage.getItem('ssp-preview-theme'); } catch (e) {}
+      if (theme !== 'light' && theme !== 'dark') {
+        theme = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+      }
+      document.documentElement.setAttribute('data-theme', theme);
+    })();
+  </script>
+  <script src="js/main.js" defer></script>
+  <script src="js/sections.js" defer></script>
+</head>
+<body>
+  <a class="pv-skip" href="#main">Skip to content</a>
+
+  <header class="pv-header">
+    <div class="pv-wrap pv-header__inner">
+      <a class="pv-brand" href="./">
+        <img src="assets/favicon.svg" alt="" width="28" height="28">
+        <span>Shopify Sections Pack</span>
+      </a>
+      <div class="pv-header__actions">
+        <a class="pv-link-button" href="https://github.com/asimcreative/shopify-sections-pack">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5z"/></svg>
+          <span>GitHub</span>
+        </a>
+        <button class="pv-icon-button" type="button" id="theme-toggle" aria-label="Switch to dark theme">
+          <svg class="pv-theme-light" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+          <svg class="pv-theme-dark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></g></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="pv-wrap pv-hero" aria-labelledby="page-title">
+      <h1 id="page-title">12 free Shopify sections for Dawn themes</h1>
+      <p>Drop-in <strong>Online Store 2.0</strong> sections for Dawn and Dawn-based themes. Each one is a single <code>.liquid</code> file with its schema, scoped CSS and a few lines of vanilla JavaScript. No apps, no libraries, no tracking.</p>
+      <ul class="pv-facts" aria-label="Highlights">
+        <li>Online Store 2.0</li>
+        <li>Theme editor ready</li>
+        <li>Keyboard and screen reader friendly</li>
+        <li>Respects reduced motion</li>
+        <li>COD and PKR friendly</li>
+      </ul>
+      <div class="pv-hero__cta">
+        <a class="pv-cta" href="https://github.com/asimcreative/shopify-sections-pack">Get the sections on GitHub</a>
+        <a class="pv-cta pv-cta--ghost" href="https://github.com/asimcreative/shopify-sections-pack#installation">How to install</a>
+      </div>
+      <nav class="pv-toc" aria-labelledby="toc-title">
+        <h2 id="toc-title">Sections</h2>
+        <ol>
+          <li><a href="#announcement-marquee">Announcement marquee</a></li>
+          <li><a href="#countdown-banner">Countdown sale banner</a></li>
+          <li><a href="#logo-list">Logo list</a></li>
+          <li><a href="#testimonials-slider">Testimonials slider</a></li>
+          <li><a href="#comparison-table">Comparison table</a></li>
+          <li><a href="#before-after">Before / after slider</a></li>
+          <li><a href="#faq-accordion">FAQ accordion with schema</a></li>
+          <li><a href="#trust-badges">Trust badges</a></li>
+          <li><a href="#cod-info-bar">COD and delivery info</a></li>
+          <li><a href="#video-poster">Video with poster</a></li>
+          <li><a href="#collection-tabs">Collection tabs</a></li>
+          <li><a href="#newsletter-discount">Newsletter with discount</a></li>
+        </ol>
+      </nav>
+      <p class="pv-note">The previews below run the real CSS and JavaScript from each section file. Store colors, fonts and buttons come from your theme, so they will look slightly different in your store.</p>
+    </section>
+
+    <div class="pv-wrap">
+
+      <!-- 1. Announcement marquee -->
+      <article class="pv-demo" id="announcement-marquee" aria-labelledby="h-marquee">
+        <div class="pv-demo__head">
+          <h2 id="h-marquee">Announcement marquee</h2>
+          <code>sections/ssp-announcement-marquee.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Scrolling announcement bar with links, a pause button, pause on hover and focus, adjustable speed, direction and separator. Shows a static wrapped list when the visitor prefers reduced motion.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Header group</em></div>
+          <ssp-marquee class="ssp-marquee ssp-marquee--left ssp-marquee--small ssp-marquee--upper ssp-marquee--hover-pause color-scheme-4 gradient" role="region" aria-label="Announcements" style="--ssp-marquee-duration: 30s; --ssp-marquee-separator: '\2022';">
+            <div class="ssp-marquee__viewport">
+              <div class="ssp-marquee__track">
+                <ul class="ssp-marquee__group">
+                  <li class="ssp-marquee__item"><span>Cash on delivery all over Pakistan</span></li>
+                  <li class="ssp-marquee__item"><a class="ssp-marquee__link" href="#cod-info-bar">Free delivery on orders over Rs.3,000</a></li>
+                  <li class="ssp-marquee__item"><span>7-day easy exchange</span></li>
+                  <li class="ssp-marquee__item"><span>Order on WhatsApp: 0300 0000000</span></li>
+                </ul>
+                <ul class="ssp-marquee__group" aria-hidden="true">
+                  <li class="ssp-marquee__item"><span>Cash on delivery all over Pakistan</span></li>
+                  <li class="ssp-marquee__item"><a class="ssp-marquee__link" href="#cod-info-bar" tabindex="-1">Free delivery on orders over Rs.3,000</a></li>
+                  <li class="ssp-marquee__item"><span>7-day easy exchange</span></li>
+                  <li class="ssp-marquee__item"><span>Order on WhatsApp: 0300 0000000</span></li>
+                </ul>
+              </div>
+            </div>
+            <button type="button" class="ssp-marquee__toggle" aria-pressed="false" aria-label="Pause announcements">
+              <svg class="ssp-marquee__icon-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
+              <svg class="ssp-marquee__icon-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
+            </button>
+          </ssp-marquee>
+        </div>
+      </article>
+
+      <!-- 2. Countdown banner -->
+      <article class="pv-demo" id="countdown-banner" aria-labelledby="h-countdown">
+        <div class="pv-demo__head">
+          <h2 id="h-countdown">Countdown sale banner</h2>
+          <code>sections/ssp-countdown-banner.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Live countdown to a fixed end time with its own UTC offset (Pakistan time by default), translatable unit labels and a choice to hide the section or show a message when the sale ends.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Home page</em></div>
+          <ssp-countdown class="ssp-countdown ssp-countdown--inline color-scheme-2 gradient" data-end="" data-after-end="message" id="pv-countdown">
+            <div class="page-width ssp-countdown__inner pv-pad">
+              <div class="ssp-countdown__copy">
+                <h2 class="ssp-countdown__heading h2">Winter sale: up to 50% off</h2>
+                <div class="ssp-countdown__text"><p>Cash on delivery available on every order.</p></div>
+              </div>
+              <div class="ssp-countdown__timer" role="timer" aria-live="off">
+                <p class="ssp-sr-only" id="pv-countdown-sr">Ends in three days</p>
+                <div class="ssp-countdown__unit" aria-hidden="true"><span class="ssp-countdown__value" data-unit="days">--</span><span class="ssp-countdown__label">Days</span></div>
+                <div class="ssp-countdown__unit" aria-hidden="true"><span class="ssp-countdown__value" data-unit="hours">--</span><span class="ssp-countdown__label">Hours</span></div>
+                <div class="ssp-countdown__unit" aria-hidden="true"><span class="ssp-countdown__value" data-unit="minutes">--</span><span class="ssp-countdown__label">Minutes</span></div>
+                <div class="ssp-countdown__unit" aria-hidden="true"><span class="ssp-countdown__value" data-unit="seconds">--</span><span class="ssp-countdown__label">Seconds</span></div>
+              </div>
+              <p class="ssp-countdown__ended" hidden>This offer has ended. Stay tuned for the next one.</p>
+              <a class="ssp-countdown__button button button--primary" href="#collection-tabs">Shop the sale</a>
+            </div>
+          </ssp-countdown>
+        </div>
+      </article>
+
+      <!-- 3. Logo list -->
+      <article class="pv-demo" id="logo-list" aria-labelledby="h-logos">
+        <div class="pv-demo__head">
+          <h2 id="h-logos">Logo list</h2>
+          <code>sections/ssp-logo-list.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Grid of brand, courier or press logos with lazy, responsive images, optional grayscale with color on hover, adjustable logos per row and height. A logo without an image falls back to its name, as shown here.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Home page</em></div>
+          <div class="ssp-logos ssp-logos--grayscale color-scheme-1 gradient" style="--ssp-logos-columns: 6; --ssp-logos-columns-mobile: 3; --ssp-logos-height: 50px;">
+            <div class="page-width pv-pad">
+              <h2 class="ssp-logos__heading h3">Brands we stock</h2>
+              <ul class="ssp-logos__list" role="list">
+                <li class="ssp-logos__item"><span class="ssp-logos__name">NOOR</span></li>
+                <li class="ssp-logos__item"><span class="ssp-logos__name">Kaghaz</span></li>
+                <li class="ssp-logos__item"><span class="ssp-logos__name">Zarf &amp; Co</span></li>
+                <li class="ssp-logos__item"><span class="ssp-logos__name">RANG</span></li>
+                <li class="ssp-logos__item"><span class="ssp-logos__name">Saaf</span></li>
+                <li class="ssp-logos__item"><span class="ssp-logos__name">Tanka</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4. Testimonials slider -->
+      <article class="pv-demo" id="testimonials-slider" aria-labelledby="h-testimonials">
+        <div class="pv-demo__head">
+          <h2 id="h-testimonials">Testimonials slider</h2>
+          <code>sections/ssp-testimonials-slider.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Swipeable reviews built on CSS scroll snap, with previous / next buttons, a counter, arrow key, Home and End support, star ratings and photos. No slider library.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Home page</em></div>
+          <ssp-slider class="ssp-testimonials ssp-testimonials--cards color-scheme-1 gradient" style="--ssp-per-view: 3;">
+            <div class="page-width pv-pad">
+              <div class="ssp-testimonials__header">
+                <h2 class="ssp-testimonials__heading h2" id="pv-testimonials-heading">What our customers say</h2>
+                <div class="ssp-testimonials__controls">
+                  <button type="button" class="ssp-testimonials__button" data-ssp-prev aria-controls="pv-track" aria-label="Previous review"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                  <span class="ssp-testimonials__status" data-ssp-status aria-live="polite" aria-atomic="true"></span>
+                  <button type="button" class="ssp-testimonials__button" data-ssp-next aria-controls="pv-track" aria-label="Next review"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+                </div>
+              </div>
+              <ul class="ssp-testimonials__track" id="pv-track" data-ssp-track role="list" tabindex="0" aria-labelledby="pv-testimonials-heading">
+                <li class="ssp-testimonials__slide"><figure class="ssp-testimonials__card"><p class="ssp-testimonials__stars"><span class="ssp-sr-only">Rated 5 out of 5</span><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></p><blockquote class="ssp-testimonials__quote"><p>Ordered on Monday, received in Multan on Wednesday. Paid cash at the door and the quality is exactly like the pictures.</p></blockquote><figcaption class="ssp-testimonials__author"><span><span class="ssp-testimonials__name">Ayesha K.</span><span class="ssp-testimonials__detail">Multan, verified buyer</span></span></figcaption></figure></li>
+                <li class="ssp-testimonials__slide"><figure class="ssp-testimonials__card"><p class="ssp-testimonials__stars"><span class="ssp-sr-only">Rated 5 out of 5</span><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></p><blockquote class="ssp-testimonials__quote"><p>The rider called before coming and I could check the parcel before paying. Will order again.</p></blockquote><figcaption class="ssp-testimonials__author"><span><span class="ssp-testimonials__name">Bilal A.</span><span class="ssp-testimonials__detail">Karachi, verified buyer</span></span></figcaption></figure></li>
+                <li class="ssp-testimonials__slide"><figure class="ssp-testimonials__card"><p class="ssp-testimonials__stars"><span class="ssp-sr-only">Rated 4 out of 5</span><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star ssp-testimonials__star--empty" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></p><blockquote class="ssp-testimonials__quote"><p>Size was a little big, exchange was done in four days without any hassle.</p></blockquote><figcaption class="ssp-testimonials__author"><span><span class="ssp-testimonials__name">Sana R.</span><span class="ssp-testimonials__detail">Islamabad, verified buyer</span></span></figcaption></figure></li>
+                <li class="ssp-testimonials__slide"><figure class="ssp-testimonials__card"><p class="ssp-testimonials__stars"><span class="ssp-sr-only">Rated 5 out of 5</span><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg><svg class="ssp-testimonials__star" viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 1.5l2.6 5.4 5.9.8-4.3 4.1 1 5.8L10 14.8l-5.2 2.8 1-5.8L1.5 7.7l5.9-.8z"/></svg></p><blockquote class="ssp-testimonials__quote"><p>Good packing, fast delivery and a polite team on WhatsApp.</p></blockquote><figcaption class="ssp-testimonials__author"><span><span class="ssp-testimonials__name">Hamza T.</span><span class="ssp-testimonials__detail">Lahore, verified buyer</span></span></figcaption></figure></li>
+              </ul>
+            </div>
+          </ssp-slider>
+        </div>
+      </article>
+
+      <!-- 5. Comparison table -->
+      <article class="pv-demo" id="comparison-table" aria-labelledby="h-compare">
+        <div class="pv-demo__head">
+          <h2 id="h-compare">Comparison table</h2>
+          <code>sections/ssp-comparison-table.liquid</code>
+        </div>
+        <p class="pv-demo__desc">"Us vs them" table with real row and column headers. Type <code>yes</code> or <code>no</code> for check and cross icons, or any short text. Two or three columns, highlighted store column, sideways scroll on small screens.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Product page</em></div>
+          <div class="ssp-compare ssp-compare--highlight color-scheme-1 gradient">
+            <div class="page-width page-width--narrow pv-pad">
+              <h2 class="ssp-compare__heading h2" id="pv-compare-heading">Why shop with us</h2>
+              <div class="ssp-compare__scroll" role="region" tabindex="0" aria-labelledby="pv-compare-heading">
+                <table class="ssp-compare__table">
+                  <thead>
+                    <tr><th scope="col" class="ssp-compare__corner"><span class="ssp-sr-only">Feature</span></th><th scope="col" class="ssp-compare__ours">Our store</th><th scope="col">Others</th></tr>
+                  </thead>
+                  <tbody>
+                    <tr><th scope="row" class="ssp-compare__feature">Cash on delivery</th><td class="ssp-compare__cell ssp-compare__ours"><svg class="ssp-compare__icon ssp-compare__icon--yes" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssp-sr-only">Yes</span></td><td class="ssp-compare__cell">Some cities</td></tr>
+                    <tr><th scope="row" class="ssp-compare__feature">Delivery time</th><td class="ssp-compare__cell ssp-compare__ours">2-4 days</td><td class="ssp-compare__cell">7-10 days</td></tr>
+                    <tr><th scope="row" class="ssp-compare__feature">Open parcel before paying</th><td class="ssp-compare__cell ssp-compare__ours"><svg class="ssp-compare__icon ssp-compare__icon--yes" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssp-sr-only">Yes</span></td><td class="ssp-compare__cell"><svg class="ssp-compare__icon ssp-compare__icon--no" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="ssp-sr-only">No</span></td></tr>
+                    <tr><th scope="row" class="ssp-compare__feature">7-day exchange</th><td class="ssp-compare__cell ssp-compare__ours"><svg class="ssp-compare__icon ssp-compare__icon--yes" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssp-sr-only">Yes</span></td><td class="ssp-compare__cell"><svg class="ssp-compare__icon ssp-compare__icon--no" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M7 7l6 6M13 7l-6 6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg><span class="ssp-sr-only">No</span></td></tr>
+                    <tr><th scope="row" class="ssp-compare__feature">WhatsApp support</th><td class="ssp-compare__cell ssp-compare__ours"><svg class="ssp-compare__icon ssp-compare__icon--yes" viewBox="0 0 20 20" width="20" height="20" aria-hidden="true" focusable="false"><circle cx="10" cy="10" r="9" fill="currentColor"/><path d="M6 10.4l2.6 2.6L14 7.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssp-sr-only">Yes</span></td><td class="ssp-compare__cell">Email only</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6. Before / after -->
+      <article class="pv-demo" id="before-after" aria-labelledby="h-ba">
+        <div class="pv-demo__head">
+          <h2 id="h-ba">Before / after slider</h2>
+          <code>sections/ssp-before-after.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Drag, swipe or use the arrow keys to compare two images. The divider is a native range input, so it works with mouse, touch, keyboard and screen readers.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Product page</em></div>
+          <div class="ssp-ba-section color-scheme-1 gradient">
+            <div class="page-width pv-pad">
+              <h2 class="ssp-ba__heading h2">See the difference</h2>
+              <div class="ssp-ba__text"><p>Drag the slider to compare.</p></div>
+              <ssp-before-after class="ssp-ba" style="--ssp-ba-position: 50%; --ssp-ba-ratio: 4 / 3; --ssp-ba-max-width: 760px;">
+                <div class="ssp-ba__frame">
+                  <div class="ssp-ba__layer ssp-ba__layer--after">
+                    <img class="ssp-ba__image" src="assets/after.svg" alt="Sneaker after cleaning, white and bright" width="800" height="600" loading="lazy">
+                    <span class="ssp-ba__tag ssp-ba__tag--after" aria-hidden="true">After</span>
+                  </div>
+                  <div class="ssp-ba__layer ssp-ba__layer--before">
+                    <img class="ssp-ba__image" src="assets/before.svg" alt="Sneaker before cleaning, stained and dull" width="800" height="600" loading="lazy">
+                    <span class="ssp-ba__tag ssp-ba__tag--before" aria-hidden="true">Before</span>
+                  </div>
+                  <span class="ssp-ba__divider" aria-hidden="true"><span class="ssp-ba__handle"><svg viewBox="0 0 24 24" width="20" height="20" focusable="false"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span></span>
+                  <input class="ssp-ba__range" type="range" min="0" max="100" step="1" value="50" aria-label="Before and After comparison, share of Before image shown" aria-valuetext="Before 50%" data-before-label="Before">
+                </div>
+              </ssp-before-after>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7. FAQ accordion -->
+      <article class="pv-demo" id="faq-accordion" aria-labelledby="h-faq">
+        <div class="pv-demo__head">
+          <h2 id="h-faq">FAQ accordion with FAQPage schema</h2>
+          <code>sections/ssp-faq-accordion.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Accordion built on <code>&lt;details&gt;</code> and <code>&lt;summary&gt;</code>, so it works without JavaScript. Optional one-open-at-a-time mode and FAQPage JSON-LD structured data built from the same questions.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>FAQ page</em></div>
+          <ssp-accordion class="ssp-faq color-scheme-1 gradient" data-exclusive>
+            <div class="page-width page-width--narrow pv-pad">
+              <h2 class="ssp-faq__heading h2">Frequently asked questions</h2>
+              <div class="ssp-faq__list">
+                <details class="ssp-faq__item" name="pv-faq" open>
+                  <summary class="ssp-faq__question"><span>Do you offer cash on delivery?</span><svg class="ssp-faq__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h12M10 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+                  <div class="ssp-faq__answer"><p>Yes. You can pay in cash when the rider delivers your order, anywhere in Pakistan.</p></div>
+                </details>
+                <details class="ssp-faq__item" name="pv-faq">
+                  <summary class="ssp-faq__question"><span>How long does delivery take?</span><svg class="ssp-faq__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h12M10 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+                  <div class="ssp-faq__answer"><p>2-3 working days in Karachi, Lahore and Islamabad, and 3-5 working days for other cities.</p></div>
+                </details>
+                <details class="ssp-faq__item" name="pv-faq">
+                  <summary class="ssp-faq__question"><span>Can I open the parcel before paying?</span><svg class="ssp-faq__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h12M10 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+                  <div class="ssp-faq__answer"><p>You can check the outer packing and the item count with the rider before you pay.</p></div>
+                </details>
+                <details class="ssp-faq__item" name="pv-faq">
+                  <summary class="ssp-faq__question"><span>How do exchanges work?</span><svg class="ssp-faq__icon" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true" focusable="false"><path d="M4 10h12M10 4v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></summary>
+                  <div class="ssp-faq__answer"><p>Message us on WhatsApp within 7 days of delivery. Items must be unused, with tags.</p></div>
+                </details>
+              </div>
+            </div>
+          </ssp-accordion>
+        </div>
+      </article>
+
+      <!-- 8. Trust badges -->
+      <article class="pv-demo" id="trust-badges" aria-labelledby="h-trust">
+        <div class="pv-demo__head">
+          <h2 id="h-trust">Trust badges</h2>
+          <code>sections/ssp-trust-badges.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Up to 8 badges with 8 built-in icons that follow the text color, or your own icon image. Icons above or beside the text, optional cards, optional links.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Footer group</em></div>
+          <div class="ssp-trust ssp-trust--top color-scheme-3 gradient" style="--ssp-trust-columns: 4; --ssp-trust-icon: 40px;">
+            <div class="page-width pv-pad">
+              <ul class="ssp-trust__list" role="list">
+                <li class="ssp-trust__item"><span class="ssp-trust__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="ssp-trust__body"><span class="ssp-trust__title">Cash on delivery</span><span class="ssp-trust__text">Pay when your order arrives</span></span></li>
+                <li class="ssp-trust__item"><span class="ssp-trust__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg></span><span class="ssp-trust__body"><span class="ssp-trust__title">Nationwide delivery</span><span class="ssp-trust__text">2-5 working days across Pakistan</span></span></li>
+                <li class="ssp-trust__item"><span class="ssp-trust__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg></span><span class="ssp-trust__body"><span class="ssp-trust__title">7-day exchange</span><span class="ssp-trust__text">Wrong size? We will swap it</span></span></li>
+                <li class="ssp-trust__item"><span class="ssp-trust__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 2.5l2.5 2 3.2-.3.9 3.1 2.7 1.8-1.2 3 1.2 3-2.7 1.8-.9 3.1-3.2-.3-2.5 2-2.5-2-3.2.3-.9-3.1-2.7-1.8 1.2-3-1.2-3 2.7-1.8.9-3.1 3.2.3z"/><path d="M8.5 12l2.4 2.4 4.6-4.8"/></svg></span><span class="ssp-trust__body"><span class="ssp-trust__title">100% original</span><span class="ssp-trust__text">Sourced from the brands</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 9. COD info bar -->
+      <article class="pv-demo" id="cod-info-bar" aria-labelledby="h-cod">
+        <div class="pv-demo__head">
+          <h2 id="h-cod">COD and delivery info</h2>
+          <code>sections/ssp-cod-info-bar.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Answers cash-on-delivery questions before checkout: COD availability and limit, delivery fee and free-delivery threshold (formatted with your store currency, for example Rs.3,000), delivery time for major and other cities, and exchanges. Compact bar or grid of cards.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Product page, grid layout</em></div>
+          <div class="ssp-codbar ssp-codbar--grid ssp-codbar--center color-scheme-1 gradient">
+            <div class="page-width pv-pad-sm">
+              <ul class="ssp-codbar__list" role="list">
+                <li class="ssp-codbar__item"><span class="ssp-codbar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="ssp-codbar__body"><strong class="ssp-codbar__title">Cash on delivery</strong><span class="ssp-codbar__text">Pay when your parcel arrives, all over Pakistan. Available on orders up to Rs.50,000.</span></span></li>
+                <li class="ssp-codbar__item"><span class="ssp-codbar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg></span><span class="ssp-codbar__body"><strong class="ssp-codbar__title">Delivery</strong><span class="ssp-codbar__text">Rs.200, free on orders over Rs.3,000</span></span></li>
+                <li class="ssp-codbar__item"><span class="ssp-codbar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span class="ssp-codbar__body"><strong class="ssp-codbar__title">Delivery time</strong><span class="ssp-codbar__text">Karachi, Lahore, Islamabad: 1-2 working days, other cities: 3-5 working days</span></span></li>
+                <li class="ssp-codbar__item"><span class="ssp-codbar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"/><path d="M4 4v4.5h4.5"/></svg></span><span class="ssp-codbar__body"><strong class="ssp-codbar__title">7-day exchange</strong><span class="ssp-codbar__text">Unused items with tags.</span></span></li>
+              </ul>
+            </div>
+          </div>
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Header group, compact bar</em></div>
+          <div class="ssp-codbar ssp-codbar--bar ssp-codbar--center color-scheme-5 gradient">
+            <div class="page-width pv-pad-sm">
+              <ul class="ssp-codbar__list" role="list">
+                <li class="ssp-codbar__item"><span class="ssp-codbar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="2.5" y="6" width="19" height="12" rx="2"/><circle cx="12" cy="12" r="2.6"/><path d="M6 9.5v5M18 9.5v5"/></svg></span><span class="ssp-codbar__body"><strong class="ssp-codbar__title">Cash on delivery</strong><span class="ssp-codbar__text">All over Pakistan</span></span></li>
+                <li class="ssp-codbar__item"><span class="ssp-codbar__icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7z"/><circle cx="6.5" cy="17" r="1.8"/><circle cx="17" cy="17" r="1.8"/></svg></span><span class="ssp-codbar__body"><strong class="ssp-codbar__title">Delivery</strong><span class="ssp-codbar__text">Free delivery unlocked on your order</span></span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 10. Video with poster -->
+      <article class="pv-demo" id="video-poster" aria-labelledby="h-video">
+        <div class="pv-demo__head">
+          <h2 id="h-video">Video with poster</h2>
+          <code>sections/ssp-video-poster.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Poster image with a play button. The YouTube (nocookie), Vimeo or Shopify-hosted player loads only after the click, so the page stays fast. Wide, classic, square or vertical 9:16 shapes.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Home page</em></div>
+          <div class="ssp-video-section color-scheme-1 gradient">
+            <div class="page-width pv-pad">
+              <div class="ssp-video__copy">
+                <h2 class="ssp-video__heading h2">See it in action</h2>
+              </div>
+              <ssp-video class="ssp-video" style="--ssp-video-ratio: 16 / 9;">
+                <div class="ssp-video__frame">
+                  <button type="button" class="ssp-video__poster" aria-label="Play video: How our lawn suits are stitched">
+                    <img class="ssp-video__image" src="assets/poster.svg" alt="" width="1600" height="900" loading="lazy">
+                    <span class="ssp-video__play" aria-hidden="true"><svg viewBox="0 0 24 24" width="28" height="28" focusable="false"><path fill="currentColor" d="M8 5.5v13l10.5-6.5z"/></svg></span>
+                  </button>
+                  <template>
+                    <div class="ssp-video__media pv-player" tabindex="-1">In your store the YouTube, Vimeo or Shopify video player loads here and starts playing.</div>
+                  </template>
+                </div>
+              </ssp-video>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- 11. Collection tabs -->
+      <article class="pv-demo" id="collection-tabs" aria-labelledby="h-tabs">
+        <div class="pv-demo__head">
+          <h2 id="h-tabs">Collection tabs</h2>
+          <code>sections/ssp-collection-tabs.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Several collections in one section, switched with accessible tabs (arrow keys, Home, End). Self-contained product cards with sale and sold-out badges, prices through the <code>money</code> filter and a "View all" link.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Home page</em></div>
+          <ssp-tabs class="ssp-tabs color-scheme-1 gradient" style="--ssp-tabs-columns: 4; --ssp-tabs-columns-mobile: 2; --ssp-tabs-ratio: 3 / 4;">
+            <div class="page-width pv-pad">
+              <h2 class="ssp-tabs__heading h2">Shop by collection</h2>
+              <div class="ssp-tabs__tablist" role="tablist" aria-label="Shop by collection">
+                <button type="button" class="ssp-tabs__tab" role="tab" id="pv-tab-1" aria-controls="pv-panel-1" aria-selected="true" tabindex="0">New arrivals</button>
+                <button type="button" class="ssp-tabs__tab" role="tab" id="pv-tab-2" aria-controls="pv-panel-2" aria-selected="false" tabindex="-1">Lawn</button>
+                <button type="button" class="ssp-tabs__tab" role="tab" id="pv-tab-3" aria-controls="pv-panel-3" aria-selected="false" tabindex="-1">Sale</button>
+              </div>
+              <div class="ssp-tabs__panel" role="tabpanel" id="pv-panel-1" aria-labelledby="pv-tab-1" tabindex="0">
+                <ul class="ssp-tabs__grid" role="list">
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-1.svg" alt="" width="300" height="400" loading="lazy"></span><span class="ssp-tabs__title">Embroidered kurta</span></a><span class="ssp-tabs__price">Rs.4,500.00</span></li>
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-2.svg" alt="" width="300" height="400" loading="lazy"><span class="ssp-tabs__badge">Sale</span></span><span class="ssp-tabs__title">Cotton shirt</span></a><span class="ssp-tabs__price"><span class="ssp-sr-only">Sale price</span>Rs.2,200.00<span class="ssp-sr-only">Regular price</span><s class="ssp-tabs__compare">Rs.2,900.00</s></span></li>
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-3.svg" alt="" width="300" height="400" loading="lazy"></span><span class="ssp-tabs__title">Linen kameez</span></a><span class="ssp-tabs__price">From Rs.3,800.00</span></li>
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-4.svg" alt="" width="300" height="400" loading="lazy"><span class="ssp-tabs__badge ssp-tabs__badge--muted">Sold out</span></span><span class="ssp-tabs__title">Khaddar waistcoat</span></a><span class="ssp-tabs__price">Rs.5,200.00</span></li>
+                </ul>
+                <p class="ssp-tabs__more"><a class="ssp-tabs__view-all button button--secondary" href="#collection-tabs">View all<span class="ssp-sr-only">: New arrivals</span></a></p>
+              </div>
+              <div class="ssp-tabs__panel" role="tabpanel" id="pv-panel-2" aria-labelledby="pv-tab-2" tabindex="0" hidden>
+                <ul class="ssp-tabs__grid" role="list">
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-3.svg" alt="" width="300" height="400" loading="lazy"></span><span class="ssp-tabs__title">Printed lawn 3-piece</span></a><span class="ssp-tabs__price">Rs.6,990.00</span></li>
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-2.svg" alt="" width="300" height="400" loading="lazy"></span><span class="ssp-tabs__title">Lawn 2-piece</span></a><span class="ssp-tabs__price">Rs.4,490.00</span></li>
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-1.svg" alt="" width="300" height="400" loading="lazy"></span><span class="ssp-tabs__title">Chikankari lawn shirt</span></a><span class="ssp-tabs__price">Rs.3,250.00</span></li>
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-4.svg" alt="" width="300" height="400" loading="lazy"></span><span class="ssp-tabs__title">Lawn dupatta</span></a><span class="ssp-tabs__price">Rs.1,450.00</span></li>
+                </ul>
+                <p class="ssp-tabs__more"><a class="ssp-tabs__view-all button button--secondary" href="#collection-tabs">View all<span class="ssp-sr-only">: Lawn</span></a></p>
+              </div>
+              <div class="ssp-tabs__panel" role="tabpanel" id="pv-panel-3" aria-labelledby="pv-tab-3" tabindex="0" hidden>
+                <ul class="ssp-tabs__grid" role="list">
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-4.svg" alt="" width="300" height="400" loading="lazy"><span class="ssp-tabs__badge">Sale</span></span><span class="ssp-tabs__title">Winter shawl</span></a><span class="ssp-tabs__price"><span class="ssp-sr-only">Sale price</span>Rs.2,750.00<span class="ssp-sr-only">Regular price</span><s class="ssp-tabs__compare">Rs.5,500.00</s></span></li>
+                  <li class="ssp-tabs__card"><a class="ssp-tabs__link" href="#collection-tabs"><span class="ssp-tabs__media"><img class="ssp-tabs__image" src="assets/product-1.svg" alt="" width="300" height="400" loading="lazy"><span class="ssp-tabs__badge">Sale</span></span><span class="ssp-tabs__title">Velvet kurta</span></a><span class="ssp-tabs__price"><span class="ssp-sr-only">Sale price</span>Rs.3,900.00<span class="ssp-sr-only">Regular price</span><s class="ssp-tabs__compare">Rs.6,500.00</s></span></li>
+                </ul>
+                <p class="ssp-tabs__more"><a class="ssp-tabs__view-all button button--secondary" href="#collection-tabs">View all<span class="ssp-sr-only">: Sale</span></a></p>
+              </div>
+            </div>
+          </ssp-tabs>
+        </div>
+      </article>
+
+      <!-- 12. Newsletter with discount -->
+      <article class="pv-demo" id="newsletter-discount" aria-labelledby="h-news">
+        <div class="pv-demo__head">
+          <h2 id="h-news">Newsletter with discount</h2>
+          <code>sections/ssp-newsletter-discount.liquid</code>
+        </div>
+        <p class="pv-demo__desc">Shopify customer form that tags sign-ups with <code>newsletter</code> (email marketing consent) and reveals your discount code after a successful sign-up, with "Copy code" and "Apply and shop" buttons. Try it: this preview does not send anything.</p>
+        <div class="pv-frame pv-store">
+          <div class="pv-frame__bar" aria-hidden="true"><span></span><span></span><span></span><em>Home page</em></div>
+          <ssp-newsletter class="ssp-news color-scheme-2 gradient">
+            <div class="page-width pv-pad">
+              <div class="ssp-news__inner">
+                <div class="ssp-news__content">
+                  <form class="ssp-news__form" id="pv-newsletter-form" action="#newsletter-discount" novalidate>
+                    <input type="hidden" name="contact[tags]" value="newsletter">
+                    <h2 class="ssp-news__heading h2">Get 10% off your first order</h2>
+                    <div class="ssp-news__text"><p>Join our list for new arrivals, restocks and members-only sales.</p></div>
+                    <div class="ssp-news__fields">
+                      <div class="ssp-news__field">
+                        <label class="ssp-news__label" for="pv-news-email">Email</label>
+                        <input class="ssp-news__input" id="pv-news-email" type="email" name="contact[email]" autocomplete="email" autocapitalize="off" spellcheck="false" required placeholder="you@example.com">
+                      </div>
+                      <button type="submit" class="ssp-news__submit button button--primary">Get my code</button>
+                    </div>
+                    <div class="ssp-news__error" id="pv-news-error" role="alert" hidden></div>
+                    <div class="ssp-news__consent"><p>By signing up you agree to receive marketing emails. You can unsubscribe at any time.</p></div>
+                  </form>
+                  <template id="pv-news-success">
+                    <div class="ssp-news__success" data-ssp-success tabindex="-1">
+                      <h2 class="ssp-news__heading h2">Thanks for joining!</h2>
+                      <div class="ssp-news__text"><p>Here is your code. Use it at checkout.</p></div>
+                      <div class="ssp-news__code-row">
+                        <label class="ssp-sr-only" for="pv-news-code">Your discount code</label>
+                        <input class="ssp-news__code" id="pv-news-code" type="text" value="WELCOME10" readonly>
+                        <button type="button" class="ssp-news__copy button button--secondary" data-ssp-copy>Copy code</button>
+                      </div>
+                      <p class="ssp-news__copied ssp-sr-only" data-ssp-copied role="status" aria-live="polite"></p>
+                      <a class="ssp-news__apply button button--primary" href="#newsletter-discount">Apply and shop</a>
+                    </div>
+                  </template>
+                </div>
+              </div>
+            </div>
+          </ssp-newsletter>
+        </div>
+      </article>
+
+    </div>
+  </main>
+
+  <footer class="pv-footer">
+    <div class="pv-wrap">
+      <p>Built by <a href="https://www.asimsaleem.dev">Asim Saleem</a> &middot; <a href="https://github.com/asimcreative/shopify-sections-pack">Source on GitHub</a> &middot; MIT License</p>
+      <p>Not affiliated with Shopify. Shopify and Dawn are trademarks of Shopify Inc.</p>
+    </div>
+  </footer>
+</body>
+</html>

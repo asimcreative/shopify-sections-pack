@@ -6,7 +6,9 @@
   "type": "module",
   "scripts": {
     "test": "node --test",
-    "check": "node scripts/check.mjs"
+    "check": "node scripts/check.mjs",
+    "build": "node scripts/build-preview.mjs",
+    "start": "npx serve ."
   },
   "keywords": [
     "shopify",
