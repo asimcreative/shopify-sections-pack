@@ -21,3 +21,13 @@ for (const file of files) {
     assert.match(source, /^\{%- comment -%\}[\s\S]*?Settings:[\s\S]*?\{%- endcomment -%\}/, 'starts with a header comment');
   });
 }
+
+test('the pack ships 12 sections with unique custom element names', async () => {
+  assert.equal(files.length, 12);
+  const names = [];
+  for (const file of files) {
+    const source = await readFile(file, 'utf8');
+    for (const m of source.matchAll(/customElements\.define\(\s*'([^']+)'/g)) names.push(m[1]);
+  }
+  assert.equal(new Set(names).size, names.length, `duplicate custom elements: ${names.join(', ')}`);
+});
