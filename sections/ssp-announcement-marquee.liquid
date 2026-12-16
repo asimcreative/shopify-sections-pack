@@ -1,0 +1,319 @@
+{%- comment -%}
+  Announcement marquee
+  A full-width bar that scrolls short messages in a loop ("Cash on delivery
+  all over Pakistan", "Free delivery over Rs.3,000", "7-day easy exchange").
+
+  Settings:
+  - Color scheme, text size, uppercase
+  - Speed (seconds per loop), direction (left or right), separator
+  - Pause on hover, pause button
+  Blocks: Message (text with bold/italic/links, optional link for the whole message)
+
+  Accessibility: the second copy of the messages is hidden from screen readers
+  and keyboard, a pause button stops the motion, and with
+  prefers-reduced-motion the messages are shown as a static, wrapped list.
+  Usage: Customize > Add section > "Announcement marquee" (header or any template).
+{%- endcomment -%}
+
+{%- liquid
+  case section.settings.separator
+    when 'dot'
+      assign separator = '\2022'
+    when 'star'
+      assign separator = '\2605'
+    when 'slash'
+      assign separator = '/'
+    else
+      assign separator = ''
+  endcase
+-%}
+
+{%- style -%}
+  #shopify-section-{{ section.id }} .ssp-marquee {
+    --ssp-marquee-duration: {{ section.settings.speed }}s;
+    --ssp-marquee-separator: "{{ separator }}";
+  }
+{%- endstyle -%}
+
+{%- if section.blocks.size > 0 -%}
+  <ssp-marquee
+    class="ssp-marquee ssp-marquee--{{ section.settings.direction }} ssp-marquee--{{ section.settings.text_size }}{% if section.settings.uppercase %} ssp-marquee--upper{% endif %}{% if section.settings.pause_on_hover %} ssp-marquee--hover-pause{% endif %} color-{{ section.settings.color_scheme }} gradient"
+    role="region"
+    aria-label="Announcements"
+  >
+    <div class="ssp-marquee__viewport">
+      <div class="ssp-marquee__track">
+        {%- for i in (1..2) -%}
+          <ul class="ssp-marquee__group" {% if i == 2 %}aria-hidden="true"{% endif %}>
+            {%- for block in section.blocks -%}
+              <li class="ssp-marquee__item" {% if i == 1 %}{{ block.shopify_attributes }}{% endif %}>
+                {%- if block.settings.link != blank -%}
+                  <a class="ssp-marquee__link" href="{{ block.settings.link }}" {% if i == 2 %}tabindex="-1"{% endif %}>
+                    {{- block.settings.text -}}
+                  </a>
+                {%- else -%}
+                  <span>{{ block.settings.text }}</span>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+        {%- endfor -%}
+      </div>
+    </div>
+    {%- if section.settings.show_pause_button -%}
+      <button type="button" class="ssp-marquee__toggle" aria-pressed="false" aria-label="Pause announcements">
+        <svg class="ssp-marquee__icon-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
+        <svg class="ssp-marquee__icon-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
+      </button>
+    {%- endif -%}
+  </ssp-marquee>
+{%- endif -%}
+
+{% stylesheet %}
+  .ssp-marquee {
+    position: relative;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    background: rgb(var(--color-background, 18 18 18));
+    color: rgb(var(--color-foreground, 255 255 255));
+  }
+  .ssp-marquee__viewport {
+    flex: 1 1 auto;
+    min-width: 0;
+    overflow: hidden;
+  }
+  .ssp-marquee__track {
+    display: flex;
+    width: max-content;
+  }
+  .ssp-marquee__group {
+    display: flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: space-around;
+    gap: 2.5rem;
+    min-width: 100vw;
+    margin: 0;
+    padding: 0.7rem 1.25rem;
+    list-style: none;
+  }
+  .ssp-marquee__item {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    white-space: nowrap;
+    font-size: 1.3rem;
+    letter-spacing: 0.04rem;
+    line-height: 1.4;
+  }
+  .ssp-marquee--medium .ssp-marquee__item { font-size: 1.5rem; }
+  .ssp-marquee--large .ssp-marquee__item { font-size: 1.8rem; }
+  .ssp-marquee--upper .ssp-marquee__item { text-transform: uppercase; letter-spacing: 0.1rem; }
+  .ssp-marquee__item::after {
+    content: var(--ssp-marquee-separator);
+    opacity: 0.6;
+  }
+  .ssp-marquee__item p { margin: 0; }
+  .ssp-marquee__link {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.3rem;
+  }
+  .ssp-marquee__link:focus-visible,
+  .ssp-marquee__toggle:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+  }
+  .ssp-marquee__toggle {
+    position: relative;
+    z-index: 1;
+    display: inline-flex;
+    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
+    width: 3.2rem;
+    height: 3.2rem;
+    margin-inline: 0.6rem;
+    padding: 0;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    background: rgb(var(--color-background, 18 18 18));
+    color: inherit;
+    cursor: pointer;
+  }
+  .ssp-marquee__icon-play { display: none; }
+  .ssp-marquee[data-paused] .ssp-marquee__icon-play { display: block; }
+  .ssp-marquee[data-paused] .ssp-marquee__icon-pause { display: none; }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ssp-marquee__track {
+      animation: ssp-marquee-scroll var(--ssp-marquee-duration, 30s) linear infinite;
+    }
+    .ssp-marquee--right .ssp-marquee__track { animation-direction: reverse; }
+    html[dir='rtl'] .ssp-marquee__track { animation-name: ssp-marquee-scroll-rtl; }
+    .ssp-marquee[data-paused] .ssp-marquee__track,
+    .ssp-marquee--hover-pause:hover .ssp-marquee__track,
+    .ssp-marquee:focus-within .ssp-marquee__track {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ssp-marquee__track { width: auto; }
+    .ssp-marquee__group { flex-wrap: wrap; justify-content: center; gap: 0.4rem 2rem; min-width: 0; width: 100%; }
+    .ssp-marquee__item { white-space: normal; text-align: center; }
+    .ssp-marquee__item:last-child::after { content: none; }
+    .ssp-marquee__group[aria-hidden='true'],
+    .ssp-marquee__toggle { display: none; }
+  }
+
+  @keyframes ssp-marquee-scroll {
+    to { transform: translateX(-50%); }
+  }
+  @keyframes ssp-marquee-scroll-rtl {
+    to { transform: translateX(50%); }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('ssp-marquee')) {
+    customElements.define(
+      'ssp-marquee',
+      class SspMarquee extends HTMLElement {
+        connectedCallback() {
+          if (this.dataset.sspReady) return;
+          this.dataset.sspReady = 'true';
+          this.toggle = this.querySelector('.ssp-marquee__toggle');
+          if (this.toggle) {
+            this.toggle.addEventListener('click', () => this.setPaused(!this.hasAttribute('data-paused')));
+          }
+          // Hold still while a message is selected in the theme editor.
+          this.addEventListener('shopify:block:select', () => this.setPaused(true));
+          this.addEventListener('shopify:block:deselect', () => this.setPaused(false));
+        }
+
+        setPaused(paused) {
+          this.toggleAttribute('data-paused', paused);
+          if (!this.toggle) return;
+          this.toggle.setAttribute('aria-pressed', String(paused));
+          this.toggle.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Announcement marquee",
+  "tag": "section",
+  "class": "ssp-section-marquee",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-4"
+    },
+    {
+      "type": "select",
+      "id": "text_size",
+      "label": "Text size",
+      "options": [
+        { "value": "small", "label": "Small" },
+        { "value": "medium", "label": "Medium" },
+        { "value": "large", "label": "Large" }
+      ],
+      "default": "small"
+    },
+    {
+      "type": "checkbox",
+      "id": "uppercase",
+      "label": "Uppercase text",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Motion"
+    },
+    {
+      "type": "range",
+      "id": "speed",
+      "label": "Time for one loop",
+      "min": 10,
+      "max": 80,
+      "step": 2,
+      "unit": "s",
+      "default": 30,
+      "info": "Higher is slower. Longer messages need more time."
+    },
+    {
+      "type": "select",
+      "id": "direction",
+      "label": "Direction",
+      "options": [
+        { "value": "left", "label": "Right to left" },
+        { "value": "right", "label": "Left to right" }
+      ],
+      "default": "left"
+    },
+    {
+      "type": "select",
+      "id": "separator",
+      "label": "Separator",
+      "options": [
+        { "value": "dot", "label": "Dot" },
+        { "value": "star", "label": "Star" },
+        { "value": "slash", "label": "Slash" },
+        { "value": "none", "label": "None" }
+      ],
+      "default": "dot"
+    },
+    {
+      "type": "checkbox",
+      "id": "pause_on_hover",
+      "label": "Pause on hover",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "show_pause_button",
+      "label": "Show pause button",
+      "default": true,
+      "info": "Recommended for accessibility: moving content should have a way to stop it."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "inline_richtext",
+          "id": "text",
+          "label": "Text",
+          "default": "Cash on delivery all over Pakistan"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Link"
+        }
+      ]
+    }
+  ],
+  "max_blocks": 12,
+  "presets": [
+    {
+      "name": "Announcement marquee",
+      "blocks": [
+        { "type": "message", "settings": { "text": "Cash on delivery all over Pakistan" } },
+        { "type": "message", "settings": { "text": "Free delivery on orders over Rs.3,000" } },
+        { "type": "message", "settings": { "text": "7-day easy exchange" } },
+        { "type": "message", "settings": { "text": "Order on WhatsApp: 0300 0000000" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
