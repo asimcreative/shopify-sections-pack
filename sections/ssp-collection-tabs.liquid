@@ -167,7 +167,7 @@
     flex: 0 0 auto;
     min-height: 4.4rem;
     padding: 0.8rem 1.8rem;
-    border: 1px solid rgba(var(--color-foreground, 18 18 18), 0.25);
+    border: 1px solid rgba(var(--color-foreground, 18, 18, 18), 0.25);
     border-radius: 99rem;
     background: transparent;
     color: inherit;
@@ -176,14 +176,14 @@
     cursor: pointer;
   }
   .ssp-tabs__tab[aria-selected='true'] {
-    border-color: rgb(var(--color-foreground, 18 18 18));
-    background: rgb(var(--color-foreground, 18 18 18));
-    color: rgb(var(--color-background, 255 255 255));
+    border-color: rgb(var(--color-foreground, 18, 18, 18));
+    background: rgb(var(--color-foreground, 18, 18, 18));
+    color: rgb(var(--color-background, 255, 255, 255));
   }
   .ssp-tabs__tab:focus-visible,
   .ssp-tabs__panel:focus-visible,
   .ssp-tabs__link:focus-visible {
-    outline: 2px solid rgb(var(--color-foreground, 18 18 18));
+    outline: 2px solid rgb(var(--color-foreground, 18, 18, 18));
     outline-offset: 3px;
   }
   .ssp-tabs__panel[hidden] { display: none; }
@@ -220,7 +220,7 @@
     overflow: hidden;
     aspect-ratio: var(--ssp-tabs-ratio, 1 / 1);
     border-radius: 0.8rem;
-    background: rgba(var(--color-foreground, 18 18 18), 0.05);
+    background: rgba(var(--color-foreground, 18, 18, 18), 0.05);
   }
   .ssp-tabs__image {
     display: block;
@@ -228,7 +228,7 @@
     height: 100%;
     object-fit: cover;
   }
-  .ssp-tabs__placeholder { fill: rgba(var(--color-foreground, 18 18 18), 0.35); }
+  .ssp-tabs__placeholder { fill: rgba(var(--color-foreground, 18, 18, 18), 0.35); }
   .ssp-tabs__badge {
     position: absolute;
     top: 0.8rem;
