@@ -1,0 +1,399 @@
+{%- comment -%}
+  Countdown sale banner
+  A banner with a heading, a live countdown to a fixed end time and a
+  call-to-action button ("11.11 sale ends in 02 : 14 : 36 : 09").
+
+  Settings:
+  - Color scheme, layout (side by side or stacked), top and bottom padding
+  - Heading, text, button label and link
+  - End date (YYYY-MM-DD), end time (HH:MM, 24-hour) and time zone
+    (Pakistan Standard Time, UTC+05:00, by default)
+  - Unit labels (comma separated, so you can write them in Urdu), show seconds
+  - When the sale ends: hide the section or show a message
+
+  The end time is fixed with its own UTC offset, so every visitor sees the
+  same deadline wherever they are. The section is hidden on the server too
+  when the sale is already over at render time and "Hide" is selected.
+  Usage: Customize > Add section > "Countdown sale banner".
+{%- endcomment -%}
+
+{%- liquid
+  assign end_time = section.settings.end_time | default: '23:59' | strip
+  assign end_iso = section.settings.end_date | strip | append: 'T' | append: end_time | append: ':00' | append: section.settings.timezone
+  assign labels = section.settings.unit_labels | split: ','
+  assign label_days = labels[0] | strip | default: 'Days'
+  assign label_hours = labels[1] | strip | default: 'Hours'
+  assign label_minutes = labels[2] | strip | default: 'Minutes'
+  assign label_seconds = labels[3] | strip | default: 'Seconds'
+
+  assign has_date = false
+  assign date_parts = section.settings.end_date | strip | split: '-'
+  if date_parts.size == 3
+    assign has_date = true
+  endif
+
+  assign ended = false
+  if has_date
+    assign now_seconds = 'now' | date: '%s' | plus: 0
+    assign end_seconds = end_iso | date: '%s' | plus: 0
+    if end_seconds > 0 and end_seconds <= now_seconds
+      assign ended = true
+    endif
+  endif
+
+  assign render_section = true
+  if ended and section.settings.after_end == 'hide' and request.design_mode == false
+    assign render_section = false
+  endif
+-%}
+
+{%- if render_section -%}
+  {%- style -%}
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+      padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+    }
+    @media screen and (min-width: 750px) {
+      .section-{{ section.id }}-padding {
+        padding-top: {{ section.settings.padding_top }}px;
+        padding-bottom: {{ section.settings.padding_bottom }}px;
+      }
+    }
+  {%- endstyle -%}
+
+  <ssp-countdown
+    class="ssp-countdown ssp-countdown--{{ section.settings.layout }} color-{{ section.settings.color_scheme }} gradient"
+    data-end="{{ end_iso | escape }}"
+    data-after-end="{{ section.settings.after_end }}"
+    {% if ended %}data-ended{% endif %}
+  >
+    <div class="page-width ssp-countdown__inner section-{{ section.id }}-padding">
+      <div class="ssp-countdown__copy">
+        {%- if section.settings.heading != blank -%}
+          <h2 class="ssp-countdown__heading h2">{{ section.settings.heading }}</h2>
+        {%- endif -%}
+        {%- if section.settings.text != blank -%}
+          <div class="ssp-countdown__text">{{ section.settings.text }}</div>
+        {%- endif -%}
+      </div>
+
+      {%- if has_date -%}
+        <div class="ssp-countdown__timer" role="timer" aria-live="off" {% if ended %}hidden{% endif %}>
+          <p class="ssp-sr-only">
+            Ends on {{ section.settings.end_date | escape }} at {{ end_time | escape }} (UTC{{ section.settings.timezone }})
+          </p>
+          <div class="ssp-countdown__unit" aria-hidden="true">
+            <span class="ssp-countdown__value" data-unit="days">--</span>
+            <span class="ssp-countdown__label">{{ label_days | escape }}</span>
+          </div>
+          <div class="ssp-countdown__unit" aria-hidden="true">
+            <span class="ssp-countdown__value" data-unit="hours">--</span>
+            <span class="ssp-countdown__label">{{ label_hours | escape }}</span>
+          </div>
+          <div class="ssp-countdown__unit" aria-hidden="true">
+            <span class="ssp-countdown__value" data-unit="minutes">--</span>
+            <span class="ssp-countdown__label">{{ label_minutes | escape }}</span>
+          </div>
+          {%- if section.settings.show_seconds -%}
+            <div class="ssp-countdown__unit" aria-hidden="true">
+              <span class="ssp-countdown__value" data-unit="seconds">--</span>
+              <span class="ssp-countdown__label">{{ label_seconds | escape }}</span>
+            </div>
+          {%- endif -%}
+        </div>
+        <p class="ssp-countdown__ended" {% unless ended %}hidden{% endunless %}>
+          {{- section.settings.ended_message | escape -}}
+        </p>
+      {%- elsif request.design_mode -%}
+        <p class="ssp-countdown__notice">Enter the end date as YYYY-MM-DD, for example 2026-12-31.</p>
+      {%- endif -%}
+
+      {%- if section.settings.button_label != blank -%}
+        <a
+          class="ssp-countdown__button button button--primary"
+          {% if section.settings.button_link != blank %}
+            href="{{ section.settings.button_link }}"
+          {% else %}
+            role="link" aria-disabled="true"
+          {% endif %}
+        >
+          {{- section.settings.button_label | escape -}}
+        </a>
+      {%- endif -%}
+    </div>
+  </ssp-countdown>
+{%- endif -%}
+
+{% stylesheet %}
+  .ssp-countdown__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+    justify-items: center;
+    text-align: center;
+  }
+  @media screen and (min-width: 990px) {
+    .ssp-countdown--inline .ssp-countdown__inner {
+      grid-template-columns: 1fr auto auto;
+      justify-items: start;
+      text-align: start;
+    }
+  }
+  .ssp-countdown__heading { margin: 0; }
+  .ssp-countdown__text { margin-top: 0.6rem; }
+  .ssp-countdown__text > :first-child { margin-top: 0; }
+  .ssp-countdown__text > :last-child { margin-bottom: 0; }
+  .ssp-countdown__timer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.8rem;
+  }
+  .ssp-countdown__timer[hidden],
+  .ssp-countdown__ended[hidden] { display: none; }
+  .ssp-countdown__unit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 6.4rem;
+    padding: 1rem 0.8rem;
+    border: 1px solid rgba(var(--color-foreground, 18 18 18), 0.15);
+    border-radius: 0.8rem;
+    background: rgba(var(--color-foreground, 18 18 18), 0.04);
+  }
+  .ssp-countdown__value {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    font-variant-numeric: tabular-nums;
+  }
+  .ssp-countdown__label {
+    margin-top: 0.3rem;
+    font-size: 1.2rem;
+    letter-spacing: 0.06rem;
+    text-transform: uppercase;
+    opacity: 0.75;
+  }
+  .ssp-countdown__ended,
+  .ssp-countdown__notice {
+    margin: 0;
+    font-size: 1.6rem;
+    font-weight: 600;
+  }
+  .ssp-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('ssp-countdown')) {
+    customElements.define(
+      'ssp-countdown',
+      class SspCountdown extends HTMLElement {
+        connectedCallback() {
+          if (this.timer || this.hasAttribute('data-ended')) return;
+          this.end = Date.parse(this.dataset.end);
+          if (Number.isNaN(this.end)) return;
+          this.values = {};
+          this.querySelectorAll('[data-unit]').forEach((el) => {
+            this.values[el.dataset.unit] = el;
+          });
+          this.tick();
+          this.timer = window.setInterval(() => this.tick(), 1000);
+        }
+
+        disconnectedCallback() {
+          window.clearInterval(this.timer);
+          this.timer = null;
+        }
+
+        tick() {
+          const left = Math.max(0, this.end - Date.now());
+          const total = Math.floor(left / 1000);
+          // Without a seconds box, round minutes up so "00 min" never shows while time is left.
+          const showSeconds = 'seconds' in this.values;
+          const rounded = showSeconds ? total : Math.ceil(total / 60) * 60;
+          const parts = {
+            days: Math.floor(rounded / 86400),
+            hours: Math.floor((rounded % 86400) / 3600),
+            minutes: Math.floor((rounded % 3600) / 60),
+            seconds: rounded % 60,
+          };
+          for (const [unit, el] of Object.entries(this.values)) {
+            const text = String(parts[unit]).padStart(2, '0');
+            if (el.textContent !== text) el.textContent = text;
+          }
+          if (left === 0) this.finish();
+        }
+
+        finish() {
+          window.clearInterval(this.timer);
+          this.setAttribute('data-ended', '');
+          const designMode = window.Shopify && window.Shopify.designMode;
+          if (this.dataset.afterEnd === 'hide' && !designMode) {
+            (this.closest('.shopify-section') || this).hidden = true;
+            return;
+          }
+          const timer = this.querySelector('.ssp-countdown__timer');
+          const message = this.querySelector('.ssp-countdown__ended');
+          if (timer) timer.hidden = true;
+          if (message) message.hidden = false;
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Countdown sale banner",
+  "tag": "section",
+  "class": "ssp-section-countdown",
+  "settings": [
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-2"
+    },
+    {
+      "type": "select",
+      "id": "layout",
+      "label": "Layout on desktop",
+      "options": [
+        { "value": "inline", "label": "Side by side" },
+        { "value": "stacked", "label": "Stacked" }
+      ],
+      "default": "inline"
+    },
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Winter sale: up to 50% off"
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Text",
+      "default": "<p>Cash on delivery available on every order.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Countdown"
+    },
+    {
+      "type": "text",
+      "id": "end_date",
+      "label": "End date",
+      "default": "2026-12-31",
+      "info": "Format: YYYY-MM-DD"
+    },
+    {
+      "type": "text",
+      "id": "end_time",
+      "label": "End time",
+      "default": "23:59",
+      "info": "24-hour format: HH:MM"
+    },
+    {
+      "type": "select",
+      "id": "timezone",
+      "label": "Time zone of the end time",
+      "options": [
+        { "value": "+05:00", "label": "Pakistan (PKT, UTC+05:00)" },
+        { "value": "+05:30", "label": "India (IST, UTC+05:30)" },
+        { "value": "+06:00", "label": "Bangladesh (UTC+06:00)" },
+        { "value": "+04:00", "label": "UAE, Oman (UTC+04:00)" },
+        { "value": "+03:00", "label": "Saudi Arabia, Qatar (UTC+03:00)" },
+        { "value": "+00:00", "label": "UTC" },
+        { "value": "+01:00", "label": "UTC+01:00" },
+        { "value": "-05:00", "label": "UTC-05:00" },
+        { "value": "-08:00", "label": "UTC-08:00" }
+      ],
+      "default": "+05:00"
+    },
+    {
+      "type": "text",
+      "id": "unit_labels",
+      "label": "Unit labels",
+      "default": "Days, Hours, Minutes, Seconds",
+      "info": "Four labels separated by commas."
+    },
+    {
+      "type": "checkbox",
+      "id": "show_seconds",
+      "label": "Show seconds",
+      "default": true
+    },
+    {
+      "type": "select",
+      "id": "after_end",
+      "label": "When the countdown ends",
+      "options": [
+        { "value": "hide", "label": "Hide the section" },
+        { "value": "message", "label": "Show a message" }
+      ],
+      "default": "message"
+    },
+    {
+      "type": "text",
+      "id": "ended_message",
+      "label": "Message after the end",
+      "default": "This offer has ended. Stay tuned for the next one."
+    },
+    {
+      "type": "header",
+      "content": "Button"
+    },
+    {
+      "type": "text",
+      "id": "button_label",
+      "label": "Button label",
+      "default": "Shop the sale"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button link"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Countdown sale banner"
+    }
+  ]
+}
+{% endschema %}
