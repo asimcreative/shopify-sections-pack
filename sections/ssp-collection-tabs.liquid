@@ -1,0 +1,464 @@
+{%- comment -%}
+  Collection tabs
+  Several collections in one section, switched with tabs ("New arrivals |
+  Lawn | Kurtas | Sale"). Each tab shows a grid of product cards and an
+  optional "View all" link.
+
+  Settings:
+  - Heading, color scheme, top and bottom padding
+  - Products per tab, products per row on desktop and mobile
+  - Image shape, show vendor, show "View all" link and its label
+  Blocks: Tab (collection, optional tab label; defaults to the collection title)
+
+  Follows the WAI-ARIA tabs pattern: role="tablist" / "tab" / "tabpanel",
+  aria-selected, roving tabindex, Left / Right arrow keys (mirrored in RTL),
+  Home / End. Selecting a tab block in the theme editor opens that tab.
+  Product cards are self-contained (image, title, vendor, price, sale and
+  sold-out badges), so the section does not depend on theme snippets.
+  Usage: Customize > Add section > "Collection tabs".
+{%- endcomment -%}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #shopify-section-{{ section.id }} .ssp-tabs {
+    --ssp-tabs-columns: {{ section.settings.columns_desktop }};
+    --ssp-tabs-columns-mobile: {{ section.settings.columns_mobile }};
+    --ssp-tabs-ratio: {{ section.settings.image_ratio }};
+  }
+{%- endstyle -%}
+
+{%- assign tablist_label = section.settings.heading | strip_html | default: 'Collections' -%}
+
+<ssp-tabs class="ssp-tabs color-{{ section.settings.color_scheme }} gradient">
+  <div class="page-width section-{{ section.id }}-padding">
+    {%- if section.settings.heading != blank -%}
+      <h2 class="ssp-tabs__heading h2">{{ section.settings.heading }}</h2>
+    {%- endif -%}
+
+    <div class="ssp-tabs__tablist" role="tablist" aria-label="{{ tablist_label | escape }}">
+      {%- for block in section.blocks -%}
+        {%- assign tab_label = block.settings.label | default: block.settings.collection.title | default: 'Collection' -%}
+        <button
+          type="button"
+          class="ssp-tabs__tab"
+          role="tab"
+          id="SspTab-{{ block.id }}"
+          aria-controls="SspPanel-{{ block.id }}"
+          aria-selected="{% if forloop.first %}true{% else %}false{% endif %}"
+          tabindex="{% if forloop.first %}0{% else %}-1{% endif %}"
+          {{ block.shopify_attributes }}
+        >
+          {{- tab_label | escape -}}
+        </button>
+      {%- endfor -%}
+    </div>
+
+    {%- for block in section.blocks -%}
+      {%- assign collection_setting = block.settings.collection -%}
+      <div
+        class="ssp-tabs__panel"
+        role="tabpanel"
+        id="SspPanel-{{ block.id }}"
+        aria-labelledby="SspTab-{{ block.id }}"
+        tabindex="0"
+        {% unless forloop.first %}hidden{% endunless %}
+      >
+        <ul class="ssp-tabs__grid" role="list">
+          {%- if collection_setting != blank and collection_setting.products_count > 0 -%}
+            {%- for card_product in collection_setting.products limit: section.settings.products_to_show -%}
+              <li class="ssp-tabs__card">
+                <a class="ssp-tabs__link" href="{{ card_product.url }}">
+                  <span class="ssp-tabs__media">
+                    {%- if card_product.featured_media -%}
+                      {{
+                        card_product.featured_media
+                        | image_url: width: 800
+                        | image_tag:
+                          loading: 'lazy',
+                          widths: '200, 300, 400, 600, 800',
+                          sizes: '(min-width: 990px) 25vw, 50vw',
+                          alt: '',
+                          class: 'ssp-tabs__image'
+                      }}
+                    {%- else -%}
+                      {{ 'product-1' | placeholder_svg_tag: 'ssp-tabs__image ssp-tabs__placeholder' }}
+                    {%- endif -%}
+                    {%- if card_product.available == false -%}
+                      <span class="ssp-tabs__badge ssp-tabs__badge--muted">Sold out</span>
+                    {%- elsif card_product.compare_at_price > card_product.price -%}
+                      <span class="ssp-tabs__badge">Sale</span>
+                    {%- endif -%}
+                  </span>
+                  <span class="ssp-tabs__title">{{ card_product.title | escape }}</span>
+                </a>
+                {%- if section.settings.show_vendor -%}
+                  <span class="ssp-tabs__vendor">{{ card_product.vendor | escape }}</span>
+                {%- endif -%}
+                <span class="ssp-tabs__price">
+                  {%- if card_product.compare_at_price > card_product.price -%}
+                    <span class="ssp-sr-only">Sale price</span>
+                  {%- endif -%}
+                  {%- if card_product.price_varies -%}
+                    From {{ card_product.price_min | money }}
+                  {%- else -%}
+                    {{ card_product.price | money }}
+                  {%- endif -%}
+                  {%- if card_product.compare_at_price > card_product.price -%}
+                    <span class="ssp-sr-only">Regular price</span>
+                    <s class="ssp-tabs__compare">{{ card_product.compare_at_price | money }}</s>
+                  {%- endif -%}
+                </span>
+              </li>
+            {%- endfor -%}
+          {%- else -%}
+            {%- for i in (1..section.settings.products_to_show) -%}
+              {%- assign placeholder_index = i | modulo: 6 | plus: 1 -%}
+              <li class="ssp-tabs__card">
+                <span class="ssp-tabs__media">
+                  {%- assign placeholder_name = 'product-' | append: placeholder_index -%}
+                  {{ placeholder_name | placeholder_svg_tag: 'ssp-tabs__image ssp-tabs__placeholder' }}
+                </span>
+                <span class="ssp-tabs__title">Example product</span>
+                <span class="ssp-tabs__price">{{ 250000 | money }}</span>
+              </li>
+            {%- endfor -%}
+          {%- endif -%}
+        </ul>
+
+        {%- if section.settings.show_view_all and collection_setting != blank -%}
+          <p class="ssp-tabs__more">
+            <a class="ssp-tabs__view-all button button--secondary" href="{{ collection_setting.url }}">
+              {{- section.settings.view_all_label | escape }}
+              <span class="ssp-sr-only">: {{ collection_setting.title | escape }}</span>
+            </a>
+          </p>
+        {%- endif -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</ssp-tabs>
+
+{% stylesheet %}
+  .ssp-tabs__heading {
+    margin: 0 0 1.6rem;
+    text-align: center;
+  }
+  .ssp-tabs__tablist {
+    display: flex;
+    gap: 0.8rem;
+    margin: 0 0 2.4rem;
+    padding: 0.2rem 0.2rem 0.6rem;
+    overflow-x: auto;
+    scrollbar-width: thin;
+  }
+  @media screen and (min-width: 750px) {
+    .ssp-tabs__tablist { justify-content: center; flex-wrap: wrap; }
+  }
+  .ssp-tabs__tab {
+    flex: 0 0 auto;
+    min-height: 4.4rem;
+    padding: 0.8rem 1.8rem;
+    border: 1px solid rgba(var(--color-foreground, 18 18 18), 0.25);
+    border-radius: 99rem;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    font-size: 1.4rem;
+    cursor: pointer;
+  }
+  .ssp-tabs__tab[aria-selected='true'] {
+    border-color: rgb(var(--color-foreground, 18 18 18));
+    background: rgb(var(--color-foreground, 18 18 18));
+    color: rgb(var(--color-background, 255 255 255));
+  }
+  .ssp-tabs__tab:focus-visible,
+  .ssp-tabs__panel:focus-visible,
+  .ssp-tabs__link:focus-visible {
+    outline: 2px solid rgb(var(--color-foreground, 18 18 18));
+    outline-offset: 3px;
+  }
+  .ssp-tabs__panel[hidden] { display: none; }
+  .ssp-tabs__grid {
+    display: grid;
+    grid-template-columns: repeat(var(--ssp-tabs-columns-mobile, 2), minmax(0, 1fr));
+    gap: 2.4rem 1.2rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  @media screen and (min-width: 750px) {
+    .ssp-tabs__grid {
+      grid-template-columns: repeat(var(--ssp-tabs-columns, 4), minmax(0, 1fr));
+      gap: 3.2rem 2rem;
+    }
+  }
+  .ssp-tabs__card {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    min-width: 0;
+  }
+  .ssp-tabs__link {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    color: inherit;
+    text-decoration: none;
+  }
+  .ssp-tabs__media {
+    position: relative;
+    display: block;
+    overflow: hidden;
+    aspect-ratio: var(--ssp-tabs-ratio, 1 / 1);
+    border-radius: 0.8rem;
+    background: rgba(var(--color-foreground, 18 18 18), 0.05);
+  }
+  .ssp-tabs__image {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .ssp-tabs__placeholder { fill: rgba(var(--color-foreground, 18 18 18), 0.35); }
+  .ssp-tabs__badge {
+    position: absolute;
+    top: 0.8rem;
+    inset-inline-start: 0.8rem;
+    padding: 0.3rem 0.9rem;
+    border-radius: 99rem;
+    background: #b3261e;
+    color: #fff;
+    font-size: 1.2rem;
+    font-weight: 600;
+  }
+  .ssp-tabs__badge--muted { background: #4a4a4a; }
+  .ssp-tabs__title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .ssp-tabs__link:hover .ssp-tabs__title { text-decoration: underline; text-underline-offset: 0.3rem; }
+  .ssp-tabs__vendor {
+    font-size: 1.2rem;
+    letter-spacing: 0.06rem;
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .ssp-tabs__price { font-size: 1.4rem; }
+  .ssp-tabs__compare {
+    margin-inline-start: 0.6rem;
+    opacity: 0.6;
+  }
+  .ssp-tabs__more {
+    margin: 3.2rem 0 0;
+    text-align: center;
+  }
+  .ssp-sr-only {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .ssp-tabs__image { transition: transform 0.4s ease; }
+    .ssp-tabs__link:hover .ssp-tabs__image { transform: scale(1.03); }
+  }
+{% endstylesheet %}
+
+{% javascript %}
+  if (!customElements.get('ssp-tabs')) {
+    customElements.define(
+      'ssp-tabs',
+      class SspTabs extends HTMLElement {
+        connectedCallback() {
+          if (this.tabs) return;
+          this.tabs = Array.from(this.querySelectorAll('[role="tab"]'));
+          if (this.tabs.length === 0) return;
+          this.tabs.forEach((tab) => {
+            tab.addEventListener('click', () => this.select(tab));
+            tab.addEventListener('keydown', (event) => this.onKeydown(event, tab));
+          });
+          this.addEventListener('shopify:block:select', (event) => {
+            if (this.tabs.includes(event.target)) this.select(event.target);
+          });
+        }
+
+        select(tab, focus) {
+          this.tabs.forEach((other) => {
+            const selected = other === tab;
+            other.setAttribute('aria-selected', String(selected));
+            other.tabIndex = selected ? 0 : -1;
+            const panel = document.getElementById(other.getAttribute('aria-controls'));
+            if (panel) panel.hidden = !selected;
+          });
+          if (focus) tab.focus();
+          tab.scrollIntoView({ block: 'nearest', inline: 'nearest' });
+        }
+
+        onKeydown(event, tab) {
+          const rtl = getComputedStyle(this).direction === 'rtl';
+          const index = this.tabs.indexOf(tab);
+          const last = this.tabs.length - 1;
+          let next = null;
+          if (event.key === (rtl ? 'ArrowLeft' : 'ArrowRight')) next = index === last ? 0 : index + 1;
+          if (event.key === (rtl ? 'ArrowRight' : 'ArrowLeft')) next = index === 0 ? last : index - 1;
+          if (event.key === 'Home') next = 0;
+          if (event.key === 'End') next = last;
+          if (next === null) return;
+          event.preventDefault();
+          this.select(this.tabs[next], true);
+        }
+      }
+    );
+  }
+{% endjavascript %}
+
+{% schema %}
+{
+  "name": "Collection tabs",
+  "tag": "section",
+  "class": "ssp-section-tabs",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "inline_richtext",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by collection"
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "label": "Products per tab",
+      "min": 2,
+      "max": 16,
+      "step": 1,
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Products per row on desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "columns_mobile",
+      "label": "Products per row on mobile",
+      "options": [
+        { "value": "1", "label": "1" },
+        { "value": "2", "label": "2" }
+      ],
+      "default": "2"
+    },
+    {
+      "type": "select",
+      "id": "image_ratio",
+      "label": "Image shape",
+      "options": [
+        { "value": "1 / 1", "label": "Square" },
+        { "value": "3 / 4", "label": "Portrait" },
+        { "value": "4 / 3", "label": "Landscape" }
+      ],
+      "default": "3 / 4"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_vendor",
+      "label": "Show vendor",
+      "default": false
+    },
+    {
+      "type": "checkbox",
+      "id": "show_view_all",
+      "label": "Show \"View all\" link",
+      "default": true
+    },
+    {
+      "type": "text",
+      "id": "view_all_label",
+      "label": "\"View all\" label",
+      "default": "View all"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Top padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Bottom padding",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "tab",
+      "name": "Tab",
+      "settings": [
+        {
+          "type": "collection",
+          "id": "collection",
+          "label": "Collection"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Tab label",
+          "info": "Defaults to the collection title."
+        }
+      ]
+    }
+  ],
+  "max_blocks": 8,
+  "presets": [
+    {
+      "name": "Collection tabs",
+      "blocks": [
+        { "type": "tab", "settings": { "label": "New arrivals" } },
+        { "type": "tab", "settings": { "label": "Best sellers" } },
+        { "type": "tab", "settings": { "label": "Sale" } }
+      ]
+    }
+  ]
+}
+{% endschema %}
