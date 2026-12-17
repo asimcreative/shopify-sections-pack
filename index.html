@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Shopify Sections Pack: 12 free Online Store 2.0 sections for Dawn themes</title>
-  <meta name="description" content="12 free drop-in Shopify sections for Dawn and Online Store 2.0 themes: announcement marquee, countdown sale banner, testimonials slider, before/after slider, FAQ with FAQPage schema, COD info bar, collection tabs, newsletter with discount and more. Live preview.">
+  <title>Shopify Sections Pack: 12 free sections for Dawn themes</title>
+  <meta name="description" content="12 free drop-in Shopify sections for Dawn and Online Store 2.0 themes: marquee, countdown, testimonials, before/after, FAQ schema, COD bar. Live preview.">
   <meta name="author" content="Muhammad Asim Saleem">
   <meta name="color-scheme" content="light dark">
   <meta name="theme-color" content="#f6f7f7" media="(prefers-color-scheme: light)">
@@ -15,10 +15,93 @@
   <meta property="og:title" content="Shopify Sections Pack: 12 free sections for Dawn themes">
   <meta property="og:description" content="Drop-in Online Store 2.0 sections with scoped CSS and tiny vanilla JS: marquee, countdown, testimonials, before/after, FAQ schema, COD info bar, collection tabs, newsletter with discount.">
   <meta property="og:url" content="https://asimcreative.github.io/shopify-sections-pack/">
+  <meta property="og:image" content="https://asimcreative.github.io/shopify-sections-pack/docs/screenshot.png">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="800">
+  <meta property="og:image:alt" content="Shopify Sections Pack live preview with the list of 12 sections and the announcement marquee">
   <meta property="og:locale" content="en_US">
-  <meta name="twitter:card" content="summary">
-  <meta name="twitter:title" content="Shopify Sections Pack">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Shopify Sections Pack: 12 free sections for Dawn themes">
   <meta name="twitter:description" content="12 free drop-in Shopify sections for Dawn and other Online Store 2.0 themes, with a live preview.">
+  <meta name="twitter:image" content="https://asimcreative.github.io/shopify-sections-pack/docs/screenshot.png">
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@graph": [
+        {
+          "@type": "SoftwareSourceCode",
+          "name": "Shopify Sections Pack",
+          "description": "12 free drop-in Shopify sections for Dawn and other Online Store 2.0 themes, each one .liquid file with its own schema, scoped CSS and vanilla JavaScript.",
+          "url": "https://asimcreative.github.io/shopify-sections-pack/",
+          "codeRepository": "https://github.com/asimcreative/shopify-sections-pack",
+          "programmingLanguage": [
+            "Liquid",
+            "CSS",
+            "JavaScript"
+          ],
+          "runtimePlatform": "Shopify Online Store 2.0",
+          "license": "https://opensource.org/licenses/MIT",
+          "isAccessibleForFree": true,
+          "image": "https://asimcreative.github.io/shopify-sections-pack/docs/screenshot.png",
+          "keywords": "Shopify sections, Dawn theme, Online Store 2.0, Liquid, cash on delivery",
+          "author": {
+            "@type": "Person",
+            "name": "Muhammad Asim Saleem",
+            "url": "https://www.asimsaleem.dev",
+            "sameAs": [
+              "https://github.com/asimcreative",
+              "https://www.linkedin.com/in/asimcreative"
+            ]
+          }
+        },
+        {
+          "@type": "FAQPage",
+          "mainEntity": [
+            {
+              "@type": "Question",
+              "name": "Is Shopify Sections Pack free?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. All 12 sections are free and open source under the MIT licence. There is no app to install and no monthly fee: you copy the .liquid files into your theme."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Do these sections work with themes other than Dawn?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes, with any Online Store 2.0 theme (JSON templates). They are styled to blend in with Dawn and Dawn-based themes; other themes may need a few lines of CSS for colors and buttons."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Will they slow down my store?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "No external scripts or fonts are loaded. CSS and JavaScript are bundled by Shopify through {% stylesheet %} and {% javascript %}, images are lazy loaded, and the video section loads the YouTube or Vimeo player only after a click."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "How do I install a section?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Copy a file from the sections folder into your theme's sections folder (in Edit code or with Shopify CLI), then add it from Customize > Add section. Each section is self-contained, so you can copy only the ones you need."
+              }
+            },
+            {
+              "@type": "Question",
+              "name": "Can I write the texts in Urdu?",
+              "acceptedAnswer": {
+                "@type": "Answer",
+                "text": "Yes. Every visible text is a setting, including the countdown unit labels and the COD texts, and the sliders, tabs, marquee and before/after divider are mirrored on right-to-left pages."
+              }
+            }
+          ]
+        }
+      ]
+    }
+  </script>
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/sections.css">
@@ -59,18 +142,20 @@
 
   <main id="main">
     <section class="pv-wrap pv-hero" aria-labelledby="page-title">
-      <h1 id="page-title">12 free Shopify sections for Dawn themes</h1>
-      <p>Drop-in <strong>Online Store 2.0</strong> sections for Dawn and Dawn-based themes. Each one is a single <code>.liquid</code> file with its schema, scoped CSS and a few lines of vanilla JavaScript. No apps, no libraries, no tracking.</p>
-      <ul class="pv-facts" aria-label="Highlights">
-        <li>Online Store 2.0</li>
-        <li>Theme editor ready</li>
-        <li>Keyboard and screen reader friendly</li>
-        <li>Respects reduced motion</li>
-        <li>COD and PKR friendly</li>
-      </ul>
-      <div class="pv-hero__cta">
-        <a class="pv-cta" href="https://github.com/asimcreative/shopify-sections-pack">Get the sections on GitHub</a>
-        <a class="pv-cta pv-cta--ghost" href="https://github.com/asimcreative/shopify-sections-pack#installation">How to install</a>
+      <div class="pv-hero__copy">
+        <h1 id="page-title">12 free Shopify sections for Dawn themes</h1>
+        <p>Drop-in <strong>Online Store 2.0</strong> sections for Dawn and Dawn-based themes. Each one is a single <code>.liquid</code> file with its schema, scoped CSS and a few lines of vanilla JavaScript. No apps, no libraries, no tracking.</p>
+        <ul class="pv-facts" aria-label="Highlights">
+          <li>Online Store 2.0</li>
+          <li>Theme editor ready</li>
+          <li>Keyboard and screen reader friendly</li>
+          <li>Respects reduced motion</li>
+          <li>COD and PKR friendly</li>
+        </ul>
+        <div class="pv-hero__cta">
+          <a class="pv-cta" href="https://github.com/asimcreative/shopify-sections-pack">Get the sections on GitHub</a>
+          <a class="pv-cta pv-cta--ghost" href="https://github.com/asimcreative/shopify-sections-pack#installation">How to install</a>
+        </div>
       </div>
       <nav class="pv-toc" aria-labelledby="toc-title">
         <h2 id="toc-title">Sections</h2>
@@ -488,6 +573,27 @@
       </article>
 
     </div>
+
+    <section class="pv-wrap pv-about" aria-labelledby="about-title">
+      <div class="pv-about__intro">
+        <h2 id="about-title">About Shopify Sections Pack</h2>
+        <p>Shopify Sections Pack is a free, open-source set of 12 drop-in sections for Dawn and other Online Store 2.0 themes. Each section is one <code>.liquid</code> file with its own schema, scoped CSS and a few lines of vanilla JavaScript, and every visible text is a theme editor setting.</p>
+        <p>The defaults are written for cash-on-delivery stores in Pakistan (PKR amounts, COD, delivery times by city), and the schema of every section is checked by an automated test suite. Built by <a href="https://www.asimsaleem.dev">Muhammad Asim Saleem</a>.</p>
+      </div>
+      <div class="pv-faq" aria-labelledby="faq-title">
+        <h2 id="faq-title">Frequently asked questions</h2>
+        <h3>Is Shopify Sections Pack free?</h3>
+        <p>Yes. All 12 sections are free and open source under the MIT licence. There is no app to install and no monthly fee: you copy the <code>.liquid</code> files into your theme.</p>
+        <h3>Do these sections work with themes other than Dawn?</h3>
+        <p>Yes, with any Online Store 2.0 theme (JSON templates). They are styled to blend in with Dawn and Dawn-based themes; other themes may need a few lines of CSS for colors and buttons.</p>
+        <h3>Will they slow down my store?</h3>
+        <p>No external scripts or fonts are loaded. CSS and JavaScript are bundled by Shopify through <code>{% stylesheet %}</code> and <code>{% javascript %}</code>, images are lazy loaded, and the video section loads the YouTube or Vimeo player only after a click.</p>
+        <h3>How do I install a section?</h3>
+        <p>Copy a file from the <code>sections</code> folder into your theme's <code>sections</code> folder (in Edit code or with Shopify CLI), then add it from Customize &gt; Add section. Each section is self-contained, so you can copy only the ones you need.</p>
+        <h3>Can I write the texts in Urdu?</h3>
+        <p>Yes. Every visible text is a setting, including the countdown unit labels and the COD texts, and the sliders, tabs, marquee and before/after divider are mirrored on right-to-left pages.</p>
+      </div>
+    </section>
   </main>
 
   <footer class="pv-footer">
