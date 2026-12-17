@@ -2,11 +2,11 @@
 
 12 free, drop-in **Shopify sections** for **Dawn** and other **Online Store 2.0** themes: announcement marquee, countdown sale banner, logo list, testimonials slider, comparison table, before/after image slider, FAQ accordion with FAQPage schema, trust badges, COD and delivery info bar, video with poster, collection tabs and a newsletter sign-up that reveals a discount code. Each section is one `.liquid` file with its own schema, scoped CSS and a few lines of vanilla JavaScript. No apps, no libraries, no monthly fees.
 
+[![CI](https://github.com/asimcreative/shopify-sections-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-sections-pack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![Shopify: Online Store 2.0](https://img.shields.io/badge/Shopify-Online%20Store%202.0-7ab55c.svg)](https://shopify.dev/docs/storefronts/themes/architecture/sections)
 [![Theme: Dawn](https://img.shields.io/badge/theme-Dawn%20compatible-informational.svg)](#theme-compatibility)
 [![Sections: 12](https://img.shields.io/badge/sections-12-brightgreen.svg)](sections)
-[![Tests: node --test](https://img.shields.io/badge/tests-node%20--test-success.svg)](test)
 [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
 
 **Live preview:** https://asimcreative.github.io/shopify-sections-pack/ (runs the real CSS and JavaScript from every section)
