@@ -1,10 +1,21 @@
 # Shopify Sections Pack: 12 free sections for Dawn and Online Store 2.0 themes
 
-12 free, drop-in **Shopify sections** for **Dawn** and other **Online Store 2.0** themes: announcement marquee, countdown sale banner, logo list, testimonials slider, comparison table, before/after image slider, FAQ accordion with FAQPage schema, trust badges, COD and delivery info bar, video with poster, collection tabs and a newsletter sign-up that reveals a discount code. Each section is one `.liquid` file with its own schema, scoped CSS and a few lines of vanilla JavaScript. No apps, no libraries, no monthly fees.
+Shopify Sections Pack is a free, open-source set of 12 drop-in **Shopify sections** for **Dawn** and other **Online Store 2.0** themes, for store owners and theme developers who want common store sections without installing apps. It is built by [Muhammad Asim Saleem](https://www.asimsaleem.dev).
+
+The sections: announcement marquee, countdown sale banner, logo list, testimonials slider, comparison table, before/after image slider, FAQ accordion with FAQPage schema, trust badges, COD and delivery info bar, video with poster, collection tabs and a newsletter sign-up that reveals a discount code. Each section is one `.liquid` file with its own schema, scoped CSS and a few lines of vanilla JavaScript. No apps, no libraries, no monthly fees.
 
 [![CI](https://github.com/asimcreative/shopify-sections-pack/actions/workflows/ci.yml/badge.svg)](https://github.com/asimcreative/shopify-sections-pack/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE) [![Shopify: Online Store 2.0](https://img.shields.io/badge/Shopify-Online%20Store%202.0-7ab55c.svg)](https://shopify.dev/docs/storefronts/themes/architecture/sections) [![Theme: Dawn](https://img.shields.io/badge/theme-Dawn%20compatible-informational.svg)](#theme-compatibility) [![Sections: 12](https://img.shields.io/badge/sections-12-brightgreen.svg)](sections) [![Dependencies: 0](https://img.shields.io/badge/dependencies-0-success.svg)](package.json)
 
 **Live preview:** https://asimcreative.github.io/shopify-sections-pack/ (runs the real CSS and JavaScript from every section)
+
+**Install:** copy the sections you need into your theme, for example:
+
+```bash
+git clone https://github.com/asimcreative/shopify-sections-pack.git
+cp shopify-sections-pack/sections/ssp-*.liquid path/to/your-theme/sections/
+```
+
+[![Shopify Sections Pack live preview: the list of 12 sections and the announcement marquee section running in a store mockup](docs/screenshot.png)](https://asimcreative.github.io/shopify-sections-pack/)
 
 ## Contents
 
@@ -127,19 +138,41 @@ No `npm install` needed: the scripts use only Node's standard library (Node 20+)
 
 ## FAQ
 
-**Do these sections work with free themes other than Dawn?** Yes, with any Online Store 2.0 theme (JSON templates). They are styled to blend in with Dawn and Dawn-based themes. Other themes may need a few lines of CSS for colors and buttons.
+### Is Shopify Sections Pack free?
 
-**Will they slow down my store?** No external scripts or fonts are loaded. CSS and JS are bundled by Shopify through `{% stylesheet %}` / `{% javascript %}`, images are lazy loaded with responsive sizes, and the video section loads the YouTube or Vimeo player only after a click.
+Yes. All 12 sections are free and open source under the MIT licence. There is no app to install and no monthly fee: you copy the `.liquid` files into your theme.
 
-**Does the FAQ section give me FAQ rich results in Google?** It adds valid FAQPage structured data. Since 2023 Google shows FAQ rich results mainly for well-known government and health sites, so treat the markup as a correct description of the page rather than a guaranteed rich result. Use it on one section per page, and turn it off if an app already adds FAQ markup.
+### Do these sections work with themes other than Dawn?
 
-**Is the newsletter discount code safe?** The code is shown only after a successful sign-up, but it is a normal discount code, so anyone can share it. In **Discounts**, set "Limit to one use per customer" and, if you like, a minimum purchase or an end date. If your page has two customer sign-up forms (for example Dawn's footer newsletter), both show their success state after either one is used, because Shopify reports a successful `customer` form post per page.
+Yes, with any Online Store 2.0 theme (JSON templates). They are styled to blend in with Dawn and Dawn-based themes. Other themes may need a few lines of CSS for colors and buttons.
 
-**Can I write the texts in Urdu?** Yes. Every visible text is a setting, including the countdown unit labels and the COD texts with `[amount]`, `[fee]`, `[threshold]` and `[days]` placeholders. Screen reader helper texts ("Previous review", "Rated 4 out of 5") are in English in the Liquid and easy to translate in the file.
+### Will they slow down my store?
 
-**How are amounts like Rs.3,000 formatted?** With Shopify's `money_without_trailing_zeros` (COD bar) and `money` (product cards) filters, so they follow **Settings > General > Store currency** formatting. On stores selling in several currencies, the fixed COD and delivery amounts are in your store's default currency.
+No external scripts or fonts are loaded. CSS and JS are bundled by Shopify through `{% stylesheet %}` / `{% javascript %}`, images are lazy loaded with responsive sizes, and the video section loads the YouTube or Vimeo player only after a click.
 
-**Why custom elements?** That is how Dawn ships its own interactive sections. Custom elements start automatically when a section is added, re-rendered or moved in the theme editor, without global init code.
+### Does the FAQ section give me FAQ rich results in Google?
+
+It adds valid FAQPage structured data. Since 2023 Google shows FAQ rich results mainly for well-known government and health sites, so treat the markup as a correct description of the page rather than a guaranteed rich result. Use it on one section per page, and turn it off if an app already adds FAQ markup.
+
+### Is the newsletter discount code safe?
+
+The code is shown only after a successful sign-up, but it is a normal discount code, so anyone can share it. In **Discounts**, set "Limit to one use per customer" and, if you like, a minimum purchase or an end date. If your page has two customer sign-up forms (for example Dawn's footer newsletter), both show their success state after either one is used, because Shopify reports a successful `customer` form post per page.
+
+### How do I install a section?
+
+Copy a file from the `sections` folder into your theme's `sections` folder (in **Edit code** or with Shopify CLI), then add it from **Customize > Add section**. Each section is self-contained, so you can copy only the ones you need. See [Installation](#installation) for the step-by-step version.
+
+### Can I write the texts in Urdu?
+
+Yes. Every visible text is a setting, including the countdown unit labels and the COD texts with `[amount]`, `[fee]`, `[threshold]` and `[days]` placeholders. Screen reader helper texts ("Previous review", "Rated 4 out of 5") are in English in the Liquid and easy to translate in the file.
+
+### How are amounts like Rs.3,000 formatted?
+
+With Shopify's `money_without_trailing_zeros` (COD bar) and `money` (product cards) filters, so they follow **Settings > General > Store currency** formatting. On stores selling in several currencies, the fixed COD and delivery amounts are in your store's default currency.
+
+### Why custom elements?
+
+That is how Dawn ships its own interactive sections. Custom elements start automatically when a section is added, re-rendered or moved in the theme editor, without global init code.
 
 ## Contributing
 
