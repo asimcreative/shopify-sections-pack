@@ -2,6 +2,12 @@
 
 All notable changes to this project are documented in this file. The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project adheres to [Semantic Versioning](https://semver.org/).
 
+## Unreleased
+
+### Fixed
+
+- Countdown sale banner: an end time with a one-digit hour such as `9:30` (or with seconds, such as `21:30:00`) built an invalid date, so the timer stayed at `--` and the server-side "sale over" check never fired. The end time is now normalised to `HH:MM` before the date is built.
+
 ## 1.0.0 - 2026-12-16
 
 ### Added

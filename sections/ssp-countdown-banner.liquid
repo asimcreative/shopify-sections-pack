@@ -19,6 +19,11 @@
 
 {%- liquid
   assign end_time = section.settings.end_time | default: '23:59' | strip
+  # Normalise "9:30" or "21:30:00" to HH:MM; Date.parse() rejects a one-digit hour.
+  assign time_parts = end_time | split: ':'
+  assign end_hour = time_parts[0] | strip | plus: 0 | prepend: '0' | slice: -2, 2
+  assign end_minute = time_parts[1] | strip | plus: 0 | prepend: '0' | slice: -2, 2
+  assign end_time = end_hour | append: ':' | append: end_minute
   assign end_iso = section.settings.end_date | strip | append: 'T' | append: end_time | append: ':00' | append: section.settings.timezone
   assign labels = section.settings.unit_labels | split: ','
   assign label_days = labels[0] | strip | default: 'Days'
@@ -309,7 +314,7 @@
       "id": "end_time",
       "label": "End time",
       "default": "23:59",
-      "info": "24-hour format: HH:MM"
+      "info": "24-hour format: HH:MM (9:30 also works)"
     },
     {
       "type": "select",
