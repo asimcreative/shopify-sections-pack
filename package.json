@@ -1,6 +1,6 @@
 {
   "name": "shopify-sections-pack",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "12 free drop-in Shopify Online Store 2.0 sections for Dawn-based themes: announcement marquee, countdown sale banner, testimonials slider, before/after slider, FAQ with FAQPage schema, COD info bar, collection tabs, newsletter with discount and more.",
   "private": true,
   "type": "module",
