@@ -32,6 +32,13 @@ test('the pack ships 12 sections with unique custom element names', async () => 
   assert.equal(new Set(names).size, names.length, `duplicate custom elements: ${names.join(', ')}`);
 });
 
+test('FAQ structured data leaves out questions without text', async () => {
+  const source = await readFile(files.find((file) => file.endsWith('ssp-faq-accordion.liquid')), 'utf8');
+  const items = /\{%- capture faq_items -%\}([\s\S]*?)\{%- endcapture -%\}/.exec(source)?.[1] ?? '';
+  assert.match(items, /if question == blank or answer_text == blank\s+continue/);
+  assert.match(source, /section\.settings\.enable_schema and faq_items != blank/, 'no FAQPage without questions');
+});
+
 test('preview css/sections.css and js/sections.js match the sections', async () => {
   const { buildPreviewAssets, OUTPUTS } = await import('../scripts/build-preview.mjs');
   const built = await buildPreviewAssets();
