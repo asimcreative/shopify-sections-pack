@@ -9,7 +9,6 @@
   function syncToggle() {
     var dark = root.getAttribute('data-theme') === 'dark';
     toggle.setAttribute('aria-label', dark ? 'Switch to light theme' : 'Switch to dark theme');
-    toggle.setAttribute('aria-pressed', String(dark));
   }
   if (toggle) {
     syncToggle();

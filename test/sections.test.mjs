@@ -2,6 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { basename } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { checkFiles, sectionFiles } from '../scripts/check.mjs';
 import { tagBodies } from '../scripts/lib/section-check.mjs';
 
@@ -30,6 +31,18 @@ test('the pack ships 12 sections with unique custom element names', async () => 
     for (const m of source.matchAll(/customElements\.define\(\s*'([^']+)'/g)) names.push(m[1]);
   }
   assert.equal(new Set(names).size, names.length, `duplicate custom elements: ${names.join(', ')}`);
+});
+
+test('buttons that change their name do not set aria-pressed as well', async () => {
+  // "Play announcements, pressed" says the opposite of what the button does.
+  const extra = ['../js/main.js', '../index.html'].map((path) => fileURLToPath(new URL(path, import.meta.url)));
+  for (const file of [...files, ...extra]) {
+    const source = await readFile(file, 'utf8');
+    if (/setAttribute\('aria-label'/.test(source)) assert.doesNotMatch(source, /aria-pressed/, basename(file));
+    for (const [button] of source.matchAll(/<button\b[^>]*aria-label="(?:Pause|Play|Switch)[^>]*>/g)) {
+      assert.doesNotMatch(button, /aria-pressed/, basename(file));
+    }
+  }
 });
 
 test('FAQ structured data leaves out questions without text', async () => {

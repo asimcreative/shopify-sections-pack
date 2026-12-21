@@ -8,6 +8,7 @@ All notable changes to this project are documented in this file. The format is b
 
 - Countdown sale banner: an end time with a one-digit hour such as `9:30` (or with seconds, such as `21:30:00`) built an invalid date, so the timer stayed at `--` and the server-side "sale over" check never fired. The end time is now normalised to `HH:MM` before the date is built.
 - FAQ accordion: a question block that is not filled in yet (no question or no answer) was still written to the FAQPage structured data with an empty name or answer, which are required fields. Such blocks are now left out, and no structured data is written when none is complete.
+- Announcement marquee: the pause button changed its name to "Play announcements" and was also marked as pressed, so screen readers announced "Play announcements, pressed" while nothing was playing. It keeps the changing name and no longer sets `aria-pressed`. The theme button of the preview page had the same problem.
 
 ## 1.0.0 - 2026-12-16
 
