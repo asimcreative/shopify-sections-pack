@@ -20,7 +20,6 @@ if (!customElements.get('ssp-marquee')) {
       setPaused(paused) {
         this.toggleAttribute('data-paused', paused);
         if (!this.toggle) return;
-        this.toggle.setAttribute('aria-pressed', String(paused));
         this.toggle.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
       }
     }

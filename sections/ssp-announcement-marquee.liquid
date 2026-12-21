@@ -61,7 +61,7 @@
       </div>
     </div>
     {%- if section.settings.show_pause_button -%}
-      <button type="button" class="ssp-marquee__toggle" aria-pressed="false" aria-label="Pause announcements">
+      <button type="button" class="ssp-marquee__toggle" aria-label="Pause announcements">
         <svg class="ssp-marquee__icon-pause" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2h3v12H4zM9 2h3v12H9z"/></svg>
         <svg class="ssp-marquee__icon-play" viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path fill="currentColor" d="M4 2l10 6-10 6z"/></svg>
       </button>
@@ -196,7 +196,6 @@
         setPaused(paused) {
           this.toggleAttribute('data-paused', paused);
           if (!this.toggle) return;
-          this.toggle.setAttribute('aria-pressed', String(paused));
           this.toggle.setAttribute('aria-label', paused ? 'Play announcements' : 'Pause announcements');
         }
       }
