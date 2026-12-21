@@ -62,22 +62,39 @@
   </div>
 </ssp-accordion>
 
-{%- if section.settings.enable_schema and section.blocks.size > 0 -%}
+{%- comment -%}
+  Google reports a Question without a name or an answer text as an error, so
+  blocks that are not filled in yet are left out.
+{%- endcomment -%}
+{%- assign separator = '' -%}
+{%- capture faq_items -%}
+  {%- for block in section.blocks -%}
+    {%- liquid
+      assign question = block.settings.question | strip
+      assign answer_text = block.settings.answer | strip_html | strip
+      if question == blank or answer_text == blank
+        continue
+      endif
+    -%}
+    {{ separator }}{
+      "@type": "Question",
+      "name": {{ question | json }},
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": {{ block.settings.answer | strip | json }}
+      }
+    }
+    {%- assign separator = ',' -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if section.settings.enable_schema and faq_items != blank -%}
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "FAQPage",
       "mainEntity": [
-        {%- for block in section.blocks -%}
-          {
-            "@type": "Question",
-            "name": {{ block.settings.question | strip | json }},
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": {{ block.settings.answer | strip | json }}
-            }
-          }{% unless forloop.last %},{% endunless %}
-        {%- endfor -%}
+        {{ faq_items }}
       ]
     }
   </script>
